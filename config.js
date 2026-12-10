@@ -1,2 +1,2 @@
 // Datos públicos del proyecto (la clave "anon" es pública por diseño; la seguridad la ponen las reglas de la base).
-window.ELIZA = { url: "https://duhbgnvqxmyneosvhcvx.supabase.co", anon: "PENDIENTE" };
+window.ELIZA = { url: "https://itabfwvokejjmzucnmip.supabase.co", anon: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml0YWJmd3Zva2Vqam16dWNubWlwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MzQ3NTYsImV4cCI6MjExMjUxMDc1Nn0.S1h8D_KXuPRnW46VEN9V0wgWTOGhYOJkjKxGyPqqrCA" };
