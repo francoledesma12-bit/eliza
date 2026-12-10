@@ -4,85 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eliza · Ariana, la empleada con IA</title>
-<meta name="description" content="Andrómeda: un núcleo operativo con IA que conecta publicidad, WhatsApp, tienda, stock y pedidos. Probá a Ariana.">
+<meta name="description" content="Andrómeda: núcleo operativo con IA. De la publicidad al pedido, todo conectado en tiempo real con Supabase. Probá a Ariana.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b0f0e;--card:#121917;--line:#22302c;--txt:#eef5f2;--sub:#9fb3ad;--acc:#3ecf8e;--acc2:#c46be3}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.5}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{padding:20px 0;display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:22px;letter-spacing:2px}
-.logo b{color:var(--acc)}
-.cursor{display:inline-block;width:10px;background:var(--acc);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.tag{font-size:13px;color:var(--sub)}
-.hero{padding:60px 0 40px}
-.mono{font-family:'JetBrains Mono',monospace;color:var(--sub);font-size:14px}
-h1{font-size:clamp(34px,6vw,64px);line-height:1.05;font-weight:800;margin:18px 0}
-h1 em{font-style:normal;color:var(--acc)}
-.lead{font-size:19px;color:var(--sub);max-width:680px}
-.btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{background:var(--acc);color:#04130c;font-weight:800;padding:14px 22px;border-radius:12px;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:40px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.stat .n{font-size:34px;font-weight:800;color:var(--acc)}
-.stat .l{color:var(--sub);font-size:14px}
-section{padding:40px 0}
-h2{font-size:28px;margin-bottom:16px}
-.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px}
-.step b{display:block;color:var(--acc);font-family:'JetBrains Mono',monospace;margin-bottom:4px}
-.quote{border-left:3px solid var(--acc2);padding:8px 18px;color:var(--sub);font-size:17px;margin-top:20px}
-footer{padding:40px 0;color:var(--sub);font-size:13px;border-top:1px solid var(--line);margin-top:40px}
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="logo"><b>ELIZA</b><span class="cursor">&nbsp;</span></div>
-    <div class="tag">por Andrómeda · Supabase Builder Day Rosario</div>
+    <div class="tag"><span id="vivo">○ conectando</span> · por Andrómeda</div>
   </header>
 
   <div class="hero">
     <div class="mono">&gt; 1966: ELIZA, el primer programa que charlaba. Fingía entender.</div>
     <h1>Ariana no finge.<br><em>Entiende, consulta, decide y actúa.</em></h1>
-    <p class="lead">Andrómeda es un núcleo operativo con IA: conecta la publicidad, el WhatsApp, la tienda, el stock y los pedidos de una empresa en un solo lugar, y pone a Ariana a trabajar adentro, junto al equipo.</p>
+    <p class="lead">Andrómeda conecta la publicidad, el WhatsApp, la tienda, el stock y los pedidos de una empresa en un solo núcleo, y pone a Ariana a trabajar adentro, junto al equipo. Esto es Eliza, una tienda de demo: tocá el botón y miralo funcionar.</p>
     <div class="btns">
-      <a class="btn" href="#probar">Hablá con Ariana 💬</a>
-      <a class="btn ghost" href="#como">Cómo funciona</a>
+      <button class="btn" id="lanzar">🚀 Lanzar campaña (USD 5.000 ficticios)</button>
+      <a class="btn ghost" href="#chatbox">Hablá con Ariana 💬</a>
     </div>
   </div>
 
-  <div class="mono">// números reales de un comercio de Rosario que ya usa Ariana</div>
+  <div class="mono">// números reales de un comercio de Rosario que ya usa Ariana todos los días</div>
   <div class="stats">
-    <div class="stat"><div class="n">16 s</div><div class="l">tiempo de respuesta de Ariana (antes: horas)</div></div>
-    <div class="stat"><div class="n">6.223</div><div class="l">mensajes de clientes atendidos en 30 días</div></div>
-    <div class="stat"><div class="n">$44 M</div><div class="l">en pedidos web cargados solos en un mes</div></div>
-    <div class="stat"><div class="n">20 meses</div><div class="l">funcionando todos los días en producción</div></div>
+    <div class="stat"><div class="n">16 s</div><div class="l">responde Ariana (un vendedor, horas)</div></div>
+    <div class="stat"><div class="n">6.223</div><div class="l">mensajes de clientes en 30 días</div></div>
+    <div class="stat"><div class="n">$44 M</div><div class="l">en pedidos cargados solos en un mes</div></div>
+    <div class="stat"><div class="n">20 meses</div><div class="l">en producción, con 2 personas</div></div>
   </div>
 
-  <section id="como">
-    <h2>De la publicidad al pedido, sin que nada se pierda</h2>
+  <div class="mono">// el núcleo de Eliza, en vivo (Supabase Realtime)</div>
+  <div class="kpis">
+    <div><span id="k-visitas">0</span>visitas</div>
+    <div><span id="k-msj">0</span>mensajes</div>
+    <div><span id="k-resp">—</span>respuesta promedio</div>
+    <div><span id="k-deriv">0</span>avisos a vendedores</div>
+    <div><span id="k-ventas">0</span>ventas</div>
+    <div><span id="k-total">$0</span>vendido</div>
+  </div>
+
+  <div class="grid">
+    <div class="panel" id="chatbox">
+      <h3>💬 Ariana · chat de Eliza</h3>
+      <div id="chat"></div>
+      <div class="sugs"><button class="sug">algo para escuchar música corriendo</button><button class="sug">quiero armar la previa del sábado</button><button class="sug">un regalo para mi viejo</button></div>
+      <form id="form"><input id="texto" placeholder="Escribile como si fueras un cliente…" autocomplete="off"><button>➤</button></form>
+    </div>
+    <div class="panel">
+      <h3>📡 Lo que pasa en el negocio</h3>
+      <div id="feed"></div>
+    </div>
+    <div class="panel wide">
+      <h3>🛒 Tienda de Eliza · stock en vivo</h3>
+      <div id="tienda"></div>
+    </div>
+    <div class="panel">
+      <h3>📦 Depósito · pedidos que llegan solos</h3>
+      <div id="deposito"></div>
+    </div>
+    <div class="panel qrp">
+      <h3>📱 Probalo en tu celular</h3>
+      <img id="qr" alt="QR para hablar con Ariana" width="220" height="220">
+      <p>Escaneá, escribile a Ariana y mirá cómo todo se mueve acá.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Cómo está hecho</h2>
     <div class="flow">
-      <div class="step"><b>01</b>Una campaña trae visitas y consultas</div>
-      <div class="step"><b>02</b>Ariana contesta en segundos con precio, cuotas y stock reales</div>
-      <div class="step"><b>03</b>Entiende lo que buscás, aunque no uses las palabras exactas</div>
-      <div class="step"><b>04</b>Si hace falta una persona, le pasa el caso con todo el contexto</div>
-      <div class="step"><b>05</b>Se compra y el stock baja al instante en todos lados</div>
-      <div class="step"><b>06</b>El pedido llega solo al depósito y el tablero lo muestra</div>
+      <div class="step"><b>Postgres</b>Una sola verdad: productos, stock, pedidos. Comprar descuenta stock y crea el pedido en un paso.</div>
+      <div class="step"><b>Vector</b>Ariana entiende lo que querés decir, no solo las palabras (modelo gte-small dentro de Supabase).</div>
+      <div class="step"><b>Edge Functions</b>Ariana piensa, un "portero" revisa que no invente precios, y actúa.</div>
+      <div class="step"><b>Realtime</b>Se vende la última unidad en la web y el chat, el depósito y el tablero se enteran al instante.</div>
     </div>
     <p class="quote">"No se trata de sumar otra herramienta. Se trata de conectar la empresa para que entienda lo que pasa y actúe."</p>
   </section>
 
-  <section id="probar">
-    <h2>Probá a Ariana</h2>
-    <p class="lead">Eliza es una tienda de tecnología de demostración. Escribile a Ariana como si fueras un cliente: el chat se activa en minutos.</p>
-  </section>
-
-  <footer>Eliza es una empresa ficticia para la demo. Ariana y Andrómeda son reales. Hecho en vivo durante el Supabase Builder Day Rosario.</footer>
+  <footer>Eliza es una empresa ficticia: no se cobra nada. Ariana y Andrómeda son reales. Hecho en vivo en el Supabase Builder Day Rosario.</footer>
 </div>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
