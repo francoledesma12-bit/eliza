@@ -9,7 +9,7 @@
 <meta property="og:description" content="Ariana atiende, vende, ordena el depósito y le cuenta al dueño cómo va el negocio. Probala en vivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=25">
+<link rel="stylesheet" href="estilo.css?v=26">
 </head>
 <body>
 <header class="wrap top">
@@ -31,7 +31,7 @@
       <div class="phone-top"><span class="av">A</span><div><b>Ariana</b><small data-k="online">asistente de Eliza · en línea</small></div></div>
       <div id="chat"></div>
       <div class="sugs"><button class="sug" data-k="s1">algo para escuchar música corriendo</button><button class="sug" data-k="s2">un regalo para mi viejo</button></div>
-      <form id="form"><input id="texto" autocomplete="off"><button aria-label="Enviar">↑</button></form>
+      <div class="label" style="margin-top:8px"><span data-k="t_probar">🧪 Para probar</span></div><div class="sugs"><button class="sug" data-k="p1">¿hacés precio mayorista?</button><button class="sug" data-k="p2">se me rompió uno, quiero reclamar</button><button class="sug" data-k="p3">¿me hacés un descuento?</button><button class="sug" data-k="p4">¿cuánto sale la Cámara Ojo 4K?</button></div><form id="form"><input id="texto" autocomplete="off"><button aria-label="Enviar">↑</button></form>
     </div>
 
     <div class="col">
@@ -50,7 +50,7 @@
       <div id="feed"></div>
       <div class="label"><span data-k="t_dep">Tu depósito</span><span class="quien" data-k="q_dep">🏭 tu equipo marca los pedidos acá</span></div>
       <div id="deposito"></div>
-      <span id="k-visitas" hidden></span><span id="k-deriv" hidden></span>
+      <div class="label" style="margin-top:16px"><span data-k="t_cli">Tus clientes</span><span class="quien" data-k="q_cli">🦈 tiburones compran mucho · 🐟 pescaditos recién empiezan</span></div><div id="clientes"></div><span id="k-visitas" hidden></span><span id="k-deriv" hidden></span>
     </div>
   </section>
 
@@ -92,6 +92,6 @@
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js?v=10"></script>
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>

@@ -110,3 +110,6 @@ video.pimg{background:#111}
 .tarea.ok{border-left-color:var(--ok);background:#eef7f1}
 .tarea button{background:var(--ok);color:#fff;border:0;border-radius:14px;padding:5px 12px;font-size:12px;white-space:nowrap}
 .proto{font-size:13px;color:var(--ok);font-weight:600;max-width:560px;margin:14px auto 22px;background:#eef7f1;border:1px solid #d7eade;border-radius:20px;padding:8px 16px}
+#clientes{display:flex;flex-direction:column;gap:4px}
+.cli{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px}
+.cli em{font-style:normal;color:var(--sub)}
