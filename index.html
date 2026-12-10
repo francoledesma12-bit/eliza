@@ -13,7 +13,7 @@
 <div class="wrap">
   <header>
     <div class="logo"><b>ELIZA</b><span class="cursor">&nbsp;</span></div>
-    <div class="tag"><span id="vivo">○ conectando</span> · por Andrómeda</div>
+    <div class="tag"><span id="vivo">○ conectando</span> · por Andrómeda · <button id="idioma" class="lang">EN</button></div>
   </header>
 
   <div class="hero">
@@ -64,9 +64,21 @@
       <div id="deposito"></div>
     </div>
     <div class="panel qrp">
-      <h3>📱 Probalo en tu celular</h3>
-      <img id="qr" alt="QR para hablar con Ariana" width="220" height="220">
-      <p>Escaneá, escribile a Ariana y mirá cómo todo se mueve acá.</p>
+      <h3 data-k="qr_t">📱 Probalo en tu celular</h3>
+      <img id="qr" alt="QR" width="220" height="220">
+      <p data-k="qr_p">Escaneá, escribile a Ariana y mirá cómo todo se mueve acá.</p>
+    </div>
+    <div class="panel wide" id="equipo">
+      <h3 data-k="eq_t">🧠 Ariana para el equipo · cruza todo el núcleo</h3>
+      <div id="eq-fuera">
+        <p class="sub" data-k="eq_p">El equipo entra con Supabase Auth y Ariana le responde con los números del negocio en este instante: ventas, ganancia, stock crítico, avisos. El cliente nunca ve esto.</p>
+        <button class="btn" id="eq-entrar" data-k="eq_b">🔐 Entrar como equipo (demo)</button>
+      </div>
+      <div id="eq-dentro" hidden>
+        <div id="eq-chat"></div>
+        <div class="sugs"><button class="sug2" data-k="j1">¿Cómo venimos hoy?</button><button class="sug2" data-k="j2">¿Qué tengo que reponer?</button><button class="sug2" data-k="j3">¿Cuánto ganamos y qué mejorarías?</button></div>
+        <form id="eq-form"><input id="eq-texto" autocomplete="off"><button>➤</button></form>
+      </div>
     </div>
   </div>
 
