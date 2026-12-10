@@ -256,7 +256,7 @@ function nieve() {
 setInterval(nieve, 900); for (let i = 0; i < 8; i++) setTimeout(nieve, i * 300);
 function trineo() {
   const t = document.createElement("div"); t.className = "trineo"; t.textContent = "🦌🦌🛷🎅";
-  t.style.top = 8 + Math.random() * 25 + "vh";
+  t.style.top = 1 + Math.random() * 4 + "vh";
   document.body.appendChild(t); setTimeout(() => t.remove(), 13000);
 }
 setTimeout(trineo, 3000); setInterval(trineo, 50000);

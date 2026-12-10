@@ -84,9 +84,9 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
 .emo-cae{position:fixed;top:-40px;z-index:8;pointer-events:none;animation:emocae 2.8s ease-in forwards}
 @keyframes emocae{to{transform:translateY(110vh) rotate(40deg)}}
 .pimg{width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:8px;background:#eee}
-.copo{position:fixed;top:-20px;z-index:7;pointer-events:none;animation:nieva linear forwards;color:#9db4c8}
+.copo{position:fixed;top:-20px;z-index:0;pointer-events:none;animation:nieva linear forwards;color:#9db4c8}
 @keyframes nieva{to{transform:translateY(108vh) translateX(40px)}}
-.trineo{position:fixed;left:-220px;z-index:7;pointer-events:none;font-size:34px;animation:vuela 12s linear forwards;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
+.trineo{position:fixed;left:-220px;z-index:3;pointer-events:none;font-size:26px;animation:vuela 12s linear forwards;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
 @keyframes vuela{to{left:110vw}}
 .logo::after{content:" 🎅"}
 video.pimg{background:#111}
