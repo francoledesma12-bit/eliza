@@ -13,10 +13,11 @@ Deno.serve(async (req) => {
   if (!user) return json({ respuesta: "Para hablar de números del negocio tenés que entrar como equipo 🔒" }, 401);
   const { pregunta = "", idioma = "es" } = await req.json();
 
-  const [{ data: prods }, { data: peds }, { data: evs }] = await Promise.all([
+  const [{ data: prods }, { data: peds }, { data: evs }, { data: tareas }] = await Promise.all([
     db.from("eliza_productos").select("nombre,stock,precio_lista,costo"),
     db.from("eliza_pedidos").select("producto,total,forma_pago,canal,estado,cliente,creado").order("id", { ascending: false }).limit(200),
     db.from("eliza_eventos").select("tipo,detalle,creado").order("id", { ascending: false }).limit(2000),
+    db.from("eliza_tareas").select("tipo,detalle,estado").eq("estado", "solicitado").order("id"),
   ]);
   const cuenta = (t: string) => (evs ?? []).filter((e) => e.tipo === t).length;
   const tiempos = (evs ?? []).filter((e) => e.tipo === "respuesta").map((e) => Number(e.detalle?.ms || 0));
@@ -24,7 +25,11 @@ Deno.serve(async (req) => {
   const costoDe = new Map((prods ?? []).map((p) => [p.nombre, Number(p.costo)]));
   const ganancia = (peds ?? []).reduce((a, p) => a + Number(p.total) - (costoDe.get(p.producto) ?? 0), 0);
   const top = Object.entries((peds ?? []).reduce((m: Record<string, number>, p) => ({ ...m, [p.producto]: (m[p.producto] ?? 0) + 1 }), {})).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const pendientes = (tareas ?? []).map((t) => "  · " + (t.detalle?.texto ?? t.tipo)).join("
+") || "  · nada: todo al día";
   const resumen = `ESTADO DEL NEGOCIO (Eliza, en este instante):
+PENDIENTES QUE ESPERAN OK HUMANO (${(tareas ?? []).length}):
+${pendientes}
 - Visitas: ${cuenta("visita")} · mensajes de clientes: ${cuenta("mensaje")} · respuestas de Ariana: ${cuenta("respuesta")} (promedio ${(tiempos.reduce((a, b) => a + b, 0) / Math.max(tiempos.length, 1) / 1000).toFixed(1)} s)
 - Avisos a vendedores: ${cuenta("derivacion")} · campañas lanzadas: ${cuenta("campana")}
 - Pedidos: ${peds?.length ?? 0} por ${pesos(vendido)} · ganancia estimada ${pesos(ganancia)} (${vendido ? Math.round((ganancia / vendido) * 100) : 0}% sobre la venta)
