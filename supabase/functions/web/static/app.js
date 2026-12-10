@@ -81,7 +81,7 @@ function feed(ev) {
   const t = { campana: "🚀 Campaña lanzada", visita: "👀 Visita desde la publicidad", mensaje: `💬 ${ev.cliente || "Cliente"}: "${ev.detalle?.texto || ""}"`,
     respuesta: `⚡ Ariana respondió en ${((ev.detalle?.ms || 0) / 1000).toFixed(1)} s`, derivacion: `🙋 Aviso al vendedor: ${ev.detalle?.motivo || ""}`,
     venta: `💸 Venta: ${ev.detalle?.producto} ${pesos(ev.detalle?.total || 0)}${ev.detalle?.quedan === 0 ? " · ¡ÚLTIMA UNIDAD!" : ""}`,
-    alerta: `🚨 ${ev.detalle?.producto}: ${ev.detalle?.texto}`, rescate: `💌 Ariana salió a rescatar un cliente que no compró`, reposicion: `🔄 Reposición automática: ${ev.detalle?.producto} (+${ev.detalle?.stock})`,
+    alerta: `🚨 ${ev.detalle?.producto}: ${ev.detalle?.texto}`, gasto: `📣 Publicidad: USD ${ev.detalle?.gasto} gastados · quedan USD ${ev.detalle?.restante} de 5.000`, rescate: `💌 Ariana salió a rescatar un cliente que no compró`, reposicion: `🔄 Reposición automática: ${ev.detalle?.producto} (+${ev.detalle?.stock})`,
     estado: `📦 Pedido #${ev.detalle?.pedido} ${ev.detalle?.producto}: ${ev.detalle?.estado}` }[ev.tipo];
   if (!t || ev.tipo === "visita" && Math.random() > 0.15) return;
   const d = document.createElement("div"); d.className = "fe " + ev.tipo;
