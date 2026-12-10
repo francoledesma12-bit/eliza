@@ -255,11 +255,30 @@ function nieve() {
 }
 setInterval(nieve, 900); for (let i = 0; i < 8; i++) setTimeout(nieve, i * 300);
 function trineo() {
-  const t = document.createElement("div"); t.className = "trineo"; t.textContent = "🦌🦌🛷🎅";
+  const t = document.createElement("div"); t.className = "trineo";
+  t.innerHTML = '<span class="trineo-in">🦌🦌🛷🎅</span>';
   t.style.top = 1 + Math.random() * 4 + "vh";
-  document.body.appendChild(t); setTimeout(() => t.remove(), 13000);
+  document.body.appendChild(t);
+  const txt = document.createElement("div"); txt.className = "estela-txt";
+  txt.innerHTML = [..."HACKATHON SUPABASE · ROSARIO"].map((c) => "<span>" + (c === " " ? "&nbsp;" : c) + "</span>").join("");
+  txt.style.top = "calc(" + t.style.top + " + 52px)";
+  document.body.appendChild(txt);
+  const letras = [...txt.children];
+  const iv = setInterval(() => {
+    const r = t.getBoundingClientRect();
+    if (r.left > -200 && r.left < window.innerWidth) {
+      for (let i = 0; i < 2; i++) {
+        const e = document.createElement("div"); e.className = "estela"; e.textContent = "❄";
+        e.style.left = r.right - 26 + Math.random() * 18 + "px";
+        e.style.top = r.top + 12 + Math.random() * 18 + "px";
+        document.body.appendChild(e); setTimeout(() => e.remove(), 2200);
+      }
+      letras.forEach((l) => { if (l.getBoundingClientRect().left > r.left) l.classList.add("on"); });
+    }
+  }, 140);
+  setTimeout(() => { clearInterval(iv); txt.classList.add("chau"); t.remove(); setTimeout(() => txt.remove(), 3000); }, 12600);
 }
-setTimeout(trineo, 3000); setInterval(trineo, 50000);
+setTimeout(trineo, 2500); setInterval(trineo, 38000);
 
 // ---------- La nieve se acumula y hay que palear ----------
 const banco = document.createElement("div"); banco.id = "banco"; document.body.appendChild(banco);
