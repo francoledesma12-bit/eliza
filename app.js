@@ -125,7 +125,7 @@ $("#qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=
   (evs || []).slice(0, 14).reverse().forEach(feed); pintarTablero();
   (peds || []).slice().reverse().forEach((p) => pintarPedido(p, false));
   (msgs || []).forEach((m) => burbuja(m.rol, m.texto, m.meta?.ms ? (m.meta.ms / 1000).toFixed(1) + " s" : ""));
-  if (!(msgs || []).length) burbuja("ariana", "¡Hola! Soy Ariana, de Eliza 👋 Contame qué estás buscando y te ayudo a elegir.");
+  if (!(msgs || []).length) burbuja("ariana", T("hola"));
 
   sb.channel("eliza")
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "eliza_productos" }, ({ new: p }) => {
@@ -178,30 +178,45 @@ $("#eq-form").addEventListener("submit", preguntarJefa);
 document.querySelectorAll(".sug2").forEach((b) => b.onclick = () => { $("#eq-texto").value = b.textContent; preguntarJefa(); });
 sb.auth.getSession().then(({ data }) => data.session && entrarEquipo(data.session));
 
-// ---------- Español / English ----------
+// ---------- Idiomas: español, English, português ----------
 const TXT = {
-  es: { qr_t: "📱 Probalo en tu celular", qr_p: "Escaneá, escribile a Ariana y mirá cómo todo se mueve acá.", eq_t: "🧠 Ariana para el equipo · cruza todo el núcleo",
-    eq_p: "El equipo entra con Supabase Auth y Ariana le responde con los números del negocio en este instante: ventas, ganancia, stock crítico, avisos. El cliente nunca ve esto.",
-    eq_b: "🔐 Entrar como equipo (demo)", j1: "¿Cómo venimos hoy?", j2: "¿Qué tengo que reponer?", j3: "¿Cuánto ganamos y qué mejorarías?",
-    eq_hola: "Hola, equipo 👋 Tengo el núcleo de Eliza en vivo. Preguntame lo que quieras del negocio.", eq_ok: "Entraste como equipo", ph: "Escribile como si fueras un cliente…", ph2: "Preguntale a Ariana por el negocio…" },
-  en: { qr_t: "📱 Try it on your phone", qr_p: "Scan, text Ariana and watch everything move here.", eq_t: "🧠 Ariana for the team · reads the whole core",
-    eq_p: "The team signs in with Supabase Auth and Ariana answers with live business numbers: sales, profit, low stock, hand-offs. Customers never see this.",
-    eq_b: "🔐 Sign in as team (demo)", j1: "How are we doing today?", j2: "What should I restock?", j3: "How much did we make and what would you improve?",
-    eq_hola: "Hi team 👋 I have Eliza's core live. Ask me anything about the business.", eq_ok: "Signed in as team", ph: "Text her like a customer would…", ph2: "Ask Ariana about the business…" },
+  es: { kick: "Una empresa. Un núcleo. Una IA.", h1: "Toda tu empresa, <i>en una sola IA.</i>",
+    lead: "Ariana atiende, vende, ordena el depósito y te cuenta cómo va el negocio. Probala en Eliza, una tienda de demo.",
+    lanzar: "Lanzar campaña", online: "asistente de Eliza · en línea", s1: "algo para escuchar música corriendo", s2: "un regalo para mi viejo",
+    t_tienda: "Tienda", t_nucleo: "El negocio, ahora", t_dep: "Depósito", k1: "mensajes", k2: "en responder", k3: "ventas", k4: "vendido",
+    proof_k: "Ariana ya trabaja en un comercio real de Rosario", n1: "para responder (antes, horas)", n2: "mensajes por mes", n3: "en pedidos cargados solos", n4: "meses funcionando",
+    eq_t: "Para el dueño y el equipo", eq_p: "Ariana cruza todo el negocio y responde con números de este instante.", eq_b: "Entrar como equipo",
+    j1: "¿Cómo venimos hoy?", j2: "¿Qué tengo que reponer?", qr_t: "Probalo en tu celular", foot: "Eliza es una tienda de demo: no se cobra nada.",
+    ph: "Escribile a Ariana…", ph2: "Preguntale por el negocio…", hola: "¡Hola! Soy Ariana, de Eliza 👋 Contame qué estás buscando y te ayudo a elegir.",
+    eq_hola: "Hola 👋 Tengo todo el negocio en vivo. Preguntame lo que quieras.", eq_ok: "Entraste como equipo" },
+  en: { kick: "One company. One core. One AI.", h1: "Your whole company, <i>in one AI.</i>",
+    lead: "Ariana answers customers, sells, runs the warehouse and tells you how the business is doing. Try her at Eliza, a demo store.",
+    lanzar: "Launch campaign", online: "Eliza's assistant · online", s1: "something to listen to music while running", s2: "a gift for my dad",
+    t_tienda: "Store", t_nucleo: "The business, right now", t_dep: "Warehouse", k1: "messages", k2: "to reply", k3: "sales", k4: "sold",
+    proof_k: "Ariana already works at a real store in Rosario, Argentina", n1: "to reply (it used to take hours)", n2: "messages a month", n3: "in orders entered on their own (ARS)", n4: "months in production",
+    eq_t: "For the owner and the team", eq_p: "Ariana reads the whole business and answers with live numbers.", eq_b: "Sign in as team",
+    j1: "How are we doing today?", j2: "What should I restock?", qr_t: "Try it on your phone", foot: "Eliza is a demo store: nothing is charged.",
+    ph: "Text Ariana…", ph2: "Ask about the business…", hola: "Hi! I'm Ariana from Eliza 👋 Tell me what you're looking for and I'll help you choose.",
+    eq_hola: "Hi 👋 I have the whole business live. Ask me anything.", eq_ok: "Signed in as team" },
+  pt: { kick: "Uma empresa. Um núcleo. Uma IA.", h1: "Toda a sua empresa, <i>em uma só IA.</i>",
+    lead: "A Ariana atende, vende, organiza o estoque e conta como vai o negócio. Experimente na Eliza, uma loja de demonstração.",
+    lanzar: "Lançar campanha", online: "assistente da Eliza · online", s1: "algo para ouvir música correndo", s2: "um presente para o meu pai",
+    t_tienda: "Loja", t_nucleo: "O negócio, agora", t_dep: "Estoque", k1: "mensagens", k2: "para responder", k3: "vendas", k4: "vendido",
+    proof_k: "A Ariana já trabalha em uma loja real de Rosario, Argentina", n1: "para responder (antes, horas)", n2: "mensagens por mês", n3: "em pedidos lançados sozinhos (ARS)", n4: "meses em produção",
+    eq_t: "Para o dono e a equipe", eq_p: "A Ariana cruza todo o negócio e responde com números em tempo real.", eq_b: "Entrar como equipe",
+    j1: "Como estamos hoje?", j2: "O que preciso repor?", qr_t: "Teste no seu celular", foot: "Eliza é uma loja de demonstração: nada é cobrado.",
+    ph: "Escreva para a Ariana…", ph2: "Pergunte sobre o negócio…", hola: "Oi! Sou a Ariana, da Eliza 👋 Me conta o que você procura e eu te ajudo a escolher.",
+    eq_hola: "Oi 👋 Tenho todo o negócio ao vivo. Pergunte o que quiser.", eq_ok: "Você entrou como equipe" },
 };
-const EN_HTML = {
-  "h1": "Ariana doesn't pretend.<br><em>She understands, checks, decides and acts.</em>",
-  ".lead": "Andrómeda connects a company's ads, WhatsApp, online store, stock and orders into one core, and puts Ariana to work inside it, next to the team. This is Eliza, a demo store: hit the button and watch it run.",
-  "#lanzar": "🚀 Launch campaign (fake USD 5,000)", ".hero .mono": "&gt; 1966: ELIZA, the first chatbot. It pretended to understand.",
-};
-let LANG = "es"; try { LANG = localStorage.getItem("eliza_lang") || (navigator.language.startsWith("es") ? "es" : "en"); } catch {}
-const ES_HTML = {}; Object.keys(EN_HTML).forEach((s) => ES_HTML[s] = document.querySelector(s)?.innerHTML);
-function T(k) { return TXT[LANG][k] || TXT.es[k]; }
+let LANG = "es";
+try { const g = localStorage.getItem("eliza_lang"); const n = (navigator.language || "es").slice(0, 2); LANG = g || (TXT[n] ? n : "en"); } catch {}
+function T(k) { return (TXT[LANG] && TXT[LANG][k]) || TXT.es[k]; }
 function aplicarIdioma() {
-  document.querySelectorAll("[data-k]").forEach((el) => el.textContent = T(el.dataset.k));
-  Object.entries(LANG === "en" ? EN_HTML : ES_HTML).forEach(([s, h]) => { const el = document.querySelector(s); if (el && h) el.innerHTML = h; });
+  document.querySelectorAll("[data-k]").forEach((el) => { if (k(el) === "h1") el.innerHTML = T("h1"); else el.textContent = T(k(el)); });
   $("#texto").placeholder = T("ph"); $("#eq-texto").placeholder = T("ph2");
-  $("#idioma").textContent = LANG === "es" ? "EN" : "ES"; document.documentElement.lang = LANG;
+  $("#idioma").value = LANG; document.documentElement.lang = LANG;
+  const pri = $("#chat .msg.ariana"); if (pri && $("#chat").children.length === 1) pri.textContent = T("hola");
 }
-$("#idioma").onclick = () => { LANG = LANG === "es" ? "en" : "es"; try { localStorage.setItem("eliza_lang", LANG); } catch {} aplicarIdioma(); };
+function k(el) { return el.dataset.k; }
+$("#idioma").onchange = (e) => { LANG = e.target.value; try { localStorage.setItem("eliza_lang", LANG); } catch {} aplicarIdioma(); };
 aplicarIdioma();
