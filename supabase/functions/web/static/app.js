@@ -4,8 +4,8 @@ const $ = (s) => document.querySelector(s);
 const pesos = (n) => "$" + Math.round(n).toLocaleString("es-AR");
 const arriba100 = (x) => Math.ceil(x / 100) * 100;
 const precios = (l) => { const c = arriba100(l * 1.4493 / 12); return { contado: arriba100(l * 0.95), cuota: c, total: c * 12 }; };
-let conv = null; try { conv = localStorage.getItem("eliza_conv"); } catch {}
-if (!conv) { conv = "web-" + Math.random().toString(36).slice(2, 10); try { localStorage.setItem("eliza_conv", conv); } catch {} }
+let conv = null; try { conv = localStorage.getItem("eliza_conv_v2"); } catch {}
+if (!conv) { conv = "web-" + Math.random().toString(36).slice(2, 10); try { localStorage.setItem("eliza_conv_v2", conv); } catch {} }
 let sesion = null;
 const productos = new Map();
 const n = { visita: 0, mensaje: 0, respuesta: 0, derivacion: 0, venta: 0, total: 0, ms: [] };
@@ -181,7 +181,7 @@ sb.auth.getSession().then(({ data }) => data.session && entrarEquipo(data.sessio
 // ---------- Idiomas: español, English, português ----------
 const TXT = {
   es: { kick: "🎄 Especial Navidad · Una empresa. Un núcleo. Una IA.", h1: "Toda tu empresa, <i>en una sola IA.</i>",
-    lead: "Ariana atiende, vende, ordena el depósito y te cuenta cómo va el negocio. Probala en Eliza, una tienda de demo.",
+    lead: "¿Clientes sin responder, precios pasados a mano, stock que no cierra? Ariana atiende al instante, vende sin inventar precios, mueve el depósito y te rinde cuentas. Esta tienda es su demo en vivo.",
     lanzar: "Lanzar campaña", online: "asistente de Eliza · en línea", s1: "algo para escuchar música corriendo", s2: "un regalo para mi viejo",
     t_tienda: "Tienda", t_nucleo: "El negocio, ahora", t_dep: "Depósito", k1: "mensajes", k2: "en responder", k3: "ventas", k4: "vendido",
     proof_k: "Ariana ya trabaja en un comercio real de Rosario", n1: "para responder (antes, horas)", n2: "mensajes por mes", n3: "en pedidos cargados solos", n4: "meses funcionando",
@@ -190,7 +190,7 @@ const TXT = {
     ph: "Escribile a Ariana…", ph2: "Preguntale por el negocio…", hola: "¡Hola! Soy Ariana, de Eliza 👋 Contame qué estás buscando y te ayudo a elegir.",
     eq_hola: "Hola 👋 Tengo todo el negocio en vivo. Preguntame lo que quieras.", eq_ok: "Entraste como equipo" },
   en: { kick: "🎄 Holiday special · One company. One core. One AI.", h1: "Your whole company, <i>in one AI.</i>",
-    lead: "Ariana answers customers, sells, runs the warehouse and tells you how the business is doing. Try her at Eliza, a demo store.",
+    lead: "Unanswered chats, hand-typed prices, stock that never adds up? Ariana replies instantly, never makes up a price, runs the warehouse and reports back to you. This store is her live demo.",
     lanzar: "Launch campaign", online: "Eliza's assistant · online", s1: "something to listen to music while running", s2: "a gift for my dad",
     t_tienda: "Store", t_nucleo: "The business, right now", t_dep: "Warehouse", k1: "messages", k2: "to reply", k3: "sales", k4: "sold",
     proof_k: "Ariana already works at a real store in Rosario, Argentina", n1: "to reply (it used to take hours)", n2: "messages a month", n3: "in orders entered on their own (ARS)", n4: "months in production",
@@ -199,7 +199,7 @@ const TXT = {
     ph: "Text Ariana…", ph2: "Ask about the business…", hola: "Hi! I'm Ariana from Eliza 👋 Tell me what you're looking for and I'll help you choose.",
     eq_hola: "Hi 👋 I have the whole business live. Ask me anything.", eq_ok: "Signed in as team" },
   pt: { kick: "🎄 Especial de Natal · Uma empresa. Um núcleo. Uma IA.", h1: "Toda a sua empresa, <i>em uma só IA.</i>",
-    lead: "A Ariana atende, vende, organiza o estoque e conta como vai o negócio. Experimente na Eliza, uma loja de demonstração.",
+    lead: "Clientes sem resposta, preços errados, estoque que não fecha? A Ariana atende na hora, nunca inventa preço, cuida do estoque e presta contas. Esta loja é a demo dela ao vivo.",
     lanzar: "Lançar campanha", online: "assistente da Eliza · online", s1: "algo para ouvir música correndo", s2: "um presente para o meu pai",
     t_tienda: "Loja", t_nucleo: "O negócio, agora", t_dep: "Estoque", k1: "mensagens", k2: "para responder", k3: "vendas", k4: "vendido",
     proof_k: "A Ariana já trabalha em uma loja real de Rosario, Argentina", n1: "para responder (antes, horas)", n2: "mensagens por mês", n3: "em pedidos lançados sozinhos (ARS)", n4: "meses em produção",
