@@ -115,7 +115,7 @@ $("#qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=
 // ---------- Carga inicial + tiempo real ----------
 (async () => {
   const [{ data: ps }, { data: evs }, { data: peds }, { data: msgs }] = await Promise.all([
-    sb.from("eliza_productos").select("id,nombre,categoria,precio_lista,stock,foto"),
+    sb.from("eliza_productos").select("id,nombre,categoria,precio_lista,stock,foto,foto_url"),
     sb.from("eliza_eventos").select("*").order("id", { ascending: false }).limit(1000),
     sb.from("eliza_pedidos").select("*").order("id", { ascending: false }).limit(8),
     sb.from("eliza_mensajes").select("rol,texto,meta").eq("conversacion", conv).order("id"),
