@@ -15,7 +15,7 @@ function pintarTienda() {
   $("#tienda").innerHTML = [...productos.values()].sort((a, b) => a.id - b.id).map((p) => {
     const pr = precios(p.precio_lista), sin = p.stock <= 0, ultima = p.stock === 1;
     return `<div class="prod ${sin ? "agotado" : ""}" id="p${p.id}">
-      ${p.foto_url ? `<img class="pimg" src="${p.foto_url}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display=''"><div class="emo" style="display:none">${p.foto||"📦"}</div>` : `<div class="emo">${p.foto||"📦"}</div>`}
+      ${p.video_url ? `<video class="pimg" src="${p.video_url}" muted loop autoplay playsinline></video>` : p.foto_url ? `<img class="pimg" src="${p.foto_url}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display=''"><div class="emo" style="display:none">${p.foto||"📦"}</div>` : `<div class="emo">${p.foto||"📦"}</div>`}
       <div class="pn">${p.nombre}</div>
       <div class="pc">12 x ${pesos(pr.cuota)}</div>
       <div class="ps">contado ${pesos(pr.contado)}</div>
@@ -115,7 +115,7 @@ $("#qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=
 // ---------- Carga inicial + tiempo real ----------
 (async () => {
   const [{ data: ps }, { data: evs }, { data: peds }, { data: msgs }] = await Promise.all([
-    sb.from("eliza_productos").select("id,nombre,categoria,precio_lista,stock,foto,foto_url"),
+    sb.from("eliza_productos").select("id,nombre,categoria,precio_lista,stock,foto,foto_url,video_url"),
     sb.from("eliza_eventos").select("*").order("id", { ascending: false }).limit(1000),
     sb.from("eliza_pedidos").select("*").order("id", { ascending: false }).limit(8),
     sb.from("eliza_mensajes").select("rol,texto,meta").eq("conversacion", conv).order("id"),
@@ -245,3 +245,18 @@ document.querySelectorAll(".emos .emo").forEach((b) => b.onclick = () => sala.se
 // El rescate llega solo al chat del cliente, en vivo
 sb.channel("rescates").on("postgres_changes", { event: "INSERT", schema: "public", table: "eliza_mensajes", filter: "conversacion=eq." + conv },
   ({ new: m }) => { if (m.rol === "ariana" && m.meta && m.meta.rescate) { burbuja("ariana", m.texto); toast("💌 Ariana volvió a buscarte"); } }).subscribe();
+
+// ---------- Navidad: nieve y el trineo de Papá Noel ----------
+function nieve() {
+  const c = document.createElement("div"); c.className = "copo"; c.textContent = "❄";
+  c.style.left = Math.random() * 100 + "vw"; c.style.animationDuration = 6 + Math.random() * 8 + "s";
+  c.style.fontSize = 8 + Math.random() * 12 + "px"; c.style.opacity = 0.35 + Math.random() * 0.4;
+  document.body.appendChild(c); setTimeout(() => c.remove(), 15000);
+}
+setInterval(nieve, 900); for (let i = 0; i < 8; i++) setTimeout(nieve, i * 300);
+function trineo() {
+  const t = document.createElement("div"); t.className = "trineo"; t.textContent = "🦌🦌🛷🎅";
+  t.style.top = 8 + Math.random() * 25 + "vh";
+  document.body.appendChild(t); setTimeout(() => t.remove(), 13000);
+}
+setTimeout(trineo, 3000); setInterval(trineo, 50000);
