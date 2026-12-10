@@ -261,7 +261,7 @@ function trineo() {
   document.body.appendChild(t);
   const txt = document.createElement("div"); txt.className = "estela-txt";
   txt.innerHTML = [..."HACKATHON SUPABASE · ROSARIO"].map((c) => "<span>" + (c === " " ? "&nbsp;" : c) + "</span>").join("");
-  txt.style.top = "calc(" + t.style.top + " + 52px)";
+  txt.style.top = (window.scrollY + t.getBoundingClientRect().top + 52) + "px";
   document.body.appendChild(txt);
   const letras = [...txt.children];
   const iv = setInterval(() => {
@@ -270,7 +270,7 @@ function trineo() {
       for (let i = 0; i < 2; i++) {
         const e = document.createElement("div"); e.className = "estela"; e.textContent = "❄";
         e.style.left = r.right - 26 + Math.random() * 18 + "px";
-        e.style.top = r.top + 12 + Math.random() * 18 + "px";
+        e.style.top = (window.scrollY + r.top + 12 + Math.random() * 18) + "px";
         document.body.appendChild(e); setTimeout(() => e.remove(), 2200);
       }
       letras.forEach((l) => { if (l.getBoundingClientRect().left > r.left) l.classList.add("on"); });
