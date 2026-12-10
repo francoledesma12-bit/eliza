@@ -85,7 +85,7 @@ function feed(ev) {
     estado: `📦 Pedido #${ev.detalle?.pedido} ${ev.detalle?.producto}: ${ev.detalle?.estado}` }[ev.tipo];
   if (!t || ev.tipo === "visita" && Math.random() > 0.15) return;
   const d = document.createElement("div"); d.className = "fe " + ev.tipo;
-  d.textContent = new Date(ev.creado).toLocaleTimeString("es-AR") + "  " + t;
+  d.textContent = new Date(ev.creado).toLocaleTimeString("es-AR", { hour12: false }) + "  " + t;
   $("#feed").prepend(d); while ($("#feed").children.length > 14) $("#feed").lastChild.remove();
 }
 function contar(ev) {
