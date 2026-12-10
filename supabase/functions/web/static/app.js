@@ -260,3 +260,24 @@ function trineo() {
   document.body.appendChild(t); setTimeout(() => t.remove(), 13000);
 }
 setTimeout(trineo, 3000); setInterval(trineo, 50000);
+
+// ---------- La nieve se acumula y hay que palear ----------
+const banco = document.createElement("div"); banco.id = "banco"; document.body.appendChild(banco);
+const palaHint = document.createElement("div"); palaHint.id = "pala-hint";
+palaHint.textContent = LANG === "en" ? "🧹 Snow piled up! Click to shovel" : LANG === "pt" ? "🧹 Acumulou neve! Clique para limpar" : "🧹 ¡Se juntó nieve! Hacé clic para palear";
+document.body.appendChild(palaHint);
+let nieveAlt = 0;
+setInterval(() => {
+  if (nieveAlt < 110) { nieveAlt += 2; banco.style.height = nieveAlt + "px"; }
+  palaHint.style.opacity = nieveAlt > 48 ? 1 : 0;
+}, 2500);
+banco.onclick = (e) => {
+  nieveAlt = Math.max(0, nieveAlt - 32); banco.style.height = nieveAlt + "px";
+  for (let i = 0; i < 12; i++) {
+    const f = document.createElement("div"); f.className = "palada"; f.textContent = "❄";
+    f.style.left = e.clientX + (Math.random() * 90 - 45) + "px"; f.style.top = e.clientY - 8 + "px";
+    f.style.setProperty("--dx", (Math.random() * 180 - 90) + "px");
+    document.body.appendChild(f); setTimeout(() => f.remove(), 1200);
+  }
+  if (nieveAlt === 0) toast(LANG === "en" ? "⛄ All clear! Thanks for shoveling" : "⛄ ¡Vereda limpia! Gracias por palear");
+};

@@ -86,7 +86,12 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
 .pimg{width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:8px;background:#eee}
 .copo{position:fixed;top:-20px;z-index:0;pointer-events:none;animation:nieva linear forwards;color:#9db4c8}
 @keyframes nieva{to{transform:translateY(108vh) translateX(40px)}}
-.trineo{position:fixed;left:-220px;z-index:0;pointer-events:none;font-size:26px;animation:vuela 12s linear forwards;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
-@keyframes vuela{to{left:110vw}}
+.trineo{position:fixed;left:110vw;z-index:0;pointer-events:none;font-size:26px;animation:vuela 12s linear forwards;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15))}
+@keyframes vuela{to{left:-260px}}
 .logo::after{content:" 🎅"}
 video.pimg{background:#111}
+#banco{position:fixed;left:0;right:0;bottom:0;height:0;z-index:6;background:linear-gradient(#fff,#e9f1f6);border-radius:60% 40% 0 0/30px 40px 0 0;box-shadow:0 -8px 22px -10px rgba(120,150,170,.55);transition:height .6s;cursor:pointer}
+#pala-hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:7;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.4s;pointer-events:none}
+.palada{position:fixed;z-index:7;pointer-events:none;animation:palada 1.1s ease-out forwards;font-size:15px;color:#8fb0c6}
+@keyframes palada{to{transform:translate(var(--dx),-130px) rotate(220deg);opacity:0}}
+.emos{z-index:8}
