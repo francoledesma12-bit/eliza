@@ -29,7 +29,7 @@ Eliza es una tienda de demostración manejada de punta a punta por Ariana, una I
 
 ### 🧪 Prototipo con respaldo real
 
-Eliza es un prototipo construido en 90 minutos, pero **el mismo circuito ya trabaja hace 20 meses en una empresa real de Rosario**: responde en 16 segundos lo que antes tardaba horas, atiende 6.223 mensajes por mes y cargó sola $44 millones en pedidos en un mes.
+Eliza es un prototipo construido en 90 minutos, pero **el mismo circuito ya trabaja hace 9 meses en una empresa real de Rosario**: responde en 16 segundos lo que antes tardaba horas, atiende 6.223 mensajes por mes y cargó sola $44 millones en pedidos en un mes.
 
 ### 🏗️ Arquitectura (el núcleo)
 
@@ -131,7 +131,7 @@ Eliza is a demo store run end-to-end by Ariana, an AI that:
 
 ### 🧪 A prototype with real-world proof
 
-Eliza was built in 90 minutes, but **the same circuit has been running for 20 months at a real company in Rosario, Argentina**: it answers in 16 seconds what used to take hours, handles 6,223 messages a month, and loaded USD-equivalent $44M (ARS) in orders by itself in a single month.
+Eliza was built in 90 minutes, but **the same circuit has been running for 9 months at a real company in Rosario, Argentina**: it answers in 16 seconds what used to take hours, handles 6,223 messages a month, and loaded USD-equivalent $44M (ARS) in orders by itself in a single month.
 
 ### ❓ FAQ
 
