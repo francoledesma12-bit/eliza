@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "web": { "verify_jwt": false, "static_files": ["./functions/web/static/*"] }
+  },
   "$schema": "https://supabase.com/schemas/config/v1.json",
   // For detailed configuration reference documentation, visit:
   // https://supabase.com/docs/guides/local-development/cli/config

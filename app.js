@@ -81,7 +81,7 @@ function feed(ev) {
   const t = { campana: "🚀 Campaña lanzada", visita: "👀 Visita desde la publicidad", mensaje: `💬 ${ev.cliente || "Cliente"}: "${ev.detalle?.texto || ""}"`,
     respuesta: `⚡ Ariana respondió en ${((ev.detalle?.ms || 0) / 1000).toFixed(1)} s`, derivacion: `🙋 Aviso al vendedor: ${ev.detalle?.motivo || ""}`,
     venta: `💸 Venta: ${ev.detalle?.producto} ${pesos(ev.detalle?.total || 0)}${ev.detalle?.quedan === 0 ? " · ¡ÚLTIMA UNIDAD!" : ""}`,
-    alerta: `🚨 ${ev.detalle?.producto}: ${ev.detalle?.texto}`, reposicion: `🔄 Reposición automática: ${ev.detalle?.producto} (+${ev.detalle?.stock})`,
+    alerta: `🚨 ${ev.detalle?.producto}: ${ev.detalle?.texto}`, rescate: `💌 Ariana salió a rescatar un cliente que no compró`, reposicion: `🔄 Reposición automática: ${ev.detalle?.producto} (+${ev.detalle?.stock})`,
     estado: `📦 Pedido #${ev.detalle?.pedido} ${ev.detalle?.producto}: ${ev.detalle?.estado}` }[ev.tipo];
   if (!t || ev.tipo === "visita" && Math.random() > 0.15) return;
   const d = document.createElement("div"); d.className = "fe " + ev.tipo;
@@ -220,3 +220,28 @@ function aplicarIdioma() {
 function k(el) { return el.dataset.k; }
 $("#idioma").onchange = (e) => { LANG = e.target.value; try { localStorage.setItem("eliza_lang", LANG); } catch {} aplicarIdioma(); };
 aplicarIdioma();
+
+// ---------- Presencia: cuántos están mirando ahora (Supabase Realtime) ----------
+const yo = conv.slice(0, 8);
+const sala = sb.channel("mirando", { config: { presence: { key: yo }, broadcast: { self: true } } });
+sala.on("presence", { event: "sync" }, () => {
+  const n = Object.keys(sala.presenceState()).length;
+  const el = document.getElementById("mirando");
+  if (el) el.textContent = n > 1 ? "👀 " + n + (LANG === "en" ? " watching now" : LANG === "pt" ? " assistindo agora" : " mirando ahora") : "";
+});
+// ---------- Lluvia de emojis compartida: tocás uno y le llueve a todos ----------
+function llueve(e) {
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement("div"); s.className = "emo-cae"; s.textContent = e;
+    s.style.left = Math.random() * 100 + "vw"; s.style.animationDelay = Math.random() * 0.7 + "s";
+    s.style.fontSize = 18 + Math.random() * 26 + "px";
+    document.body.appendChild(s); setTimeout(() => s.remove(), 3500);
+  }
+}
+sala.on("broadcast", { event: "emoji" }, ({ payload }) => llueve(payload.e));
+sala.subscribe((st) => { if (st === "SUBSCRIBED") sala.track({ en: Date.now() }); });
+document.querySelectorAll(".emo").forEach((b) => b.onclick = () => sala.send({ type: "broadcast", event: "emoji", payload: { e: b.textContent } }));
+
+// El rescate llega solo al chat del cliente, en vivo
+sb.channel("rescates").on("postgres_changes", { event: "INSERT", schema: "public", table: "eliza_mensajes", filter: "conversacion=eq." + conv },
+  ({ new: m }) => { if (m.rol === "ariana" && m.meta && m.meta.rescate) { burbuja("ariana", m.texto); toast("💌 Ariana volvió a buscarte"); } }).subscribe();

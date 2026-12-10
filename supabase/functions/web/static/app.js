@@ -1,0 +1,222 @@
+// Eliza en vivo: todas las pantallas leen de la misma base de Supabase y se enteran al instante (tiempo real).
+const sb = supabase.createClient(ELIZA.url, ELIZA.anon);
+const $ = (s) => document.querySelector(s);
+const pesos = (n) => "$" + Math.round(n).toLocaleString("es-AR");
+const arriba100 = (x) => Math.ceil(x / 100) * 100;
+const precios = (l) => { const c = arriba100(l * 1.4493 / 12); return { contado: arriba100(l * 0.95), cuota: c, total: c * 12 }; };
+let conv = null; try { conv = localStorage.getItem("eliza_conv"); } catch {}
+if (!conv) { conv = "web-" + Math.random().toString(36).slice(2, 10); try { localStorage.setItem("eliza_conv", conv); } catch {} }
+let sesion = null;
+const productos = new Map();
+const n = { visita: 0, mensaje: 0, respuesta: 0, derivacion: 0, venta: 0, total: 0, ms: [] };
+
+// ---------- Tienda ----------
+function pintarTienda() {
+  $("#tienda").innerHTML = [...productos.values()].sort((a, b) => a.id - b.id).map((p) => {
+    const pr = precios(p.precio_lista), sin = p.stock <= 0, ultima = p.stock === 1;
+    return `<div class="prod ${sin ? "agotado" : ""}" id="p${p.id}">
+      <div class="emo">${p.foto || "📦"}</div>
+      <div class="pn">${p.nombre}</div>
+      <div class="pc">12 x ${pesos(pr.cuota)}</div>
+      <div class="ps">contado ${pesos(pr.contado)}</div>
+      <div class="st ${ultima ? "ult" : ""}">${sin ? "AGOTADO" : ultima ? "¡queda 1!" : p.stock + " en stock"}</div>
+      <button ${sin ? "disabled" : ""} onclick="comprar(${p.id})">${sin ? "Sin stock" : "Comprar"}</button>
+    </div>`;
+  }).join("");
+}
+async function comprar(id) {
+  const nombre = (prompt("¿A nombre de quién? (es una compra de prueba, no se cobra nada)") || "Cliente web").slice(0, 30);
+  const { error } = await sb.rpc("eliza_comprar", { p_producto: id, p_forma_pago: "contado", p_cliente: nombre, p_canal: "web" });
+  if (error) toast(error.message.includes("sin_stock") ? "😱 ¡Alguien la compró antes que vos! Se agotó." : "No se pudo: " + error.message);
+}
+window.comprar = comprar;
+
+// ---------- Chat con Ariana ----------
+function burbuja(rol, texto, meta) {
+  const d = document.createElement("div");
+  d.className = "msg " + rol;
+  d.innerHTML = texto.replace(/[<>]/g, "").replace(/\n/g, "<br>") + (meta ? `<span class="meta">${meta}</span>` : "");
+  $("#chat").appendChild(d); $("#chat").scrollTop = 1e9;
+  return d;
+}
+async function enviar(e) {
+  e && e.preventDefault();
+  const t = $("#texto").value.trim(); if (!t) return;
+  $("#texto").value = ""; burbuja("cliente", t);
+  const esc = burbuja("ariana", "<i>Ariana está escribiendo…</i>");
+  try {
+    const r = await fetch(ELIZA.url + "/functions/v1/ariana", { method: "POST",
+      headers: { Authorization: "Bearer " + ELIZA.anon, apikey: ELIZA.anon, "Content-Type": "application/json" },
+      body: JSON.stringify({ conversacion: conv, texto: t, canal: "chat", cliente: "Visitante" }) });
+    const d = await r.json(); esc.remove();
+    if (d.error) throw new Error(d.error);
+    burbuja("ariana", d.respuesta, `${(d.ms / 1000).toFixed(1)} s${d.derivar ? " · 🙋 avisó a un vendedor" : ""}`);
+  } catch (err) { esc.remove(); burbuja("ariana", "Uy, se me cortó un segundo. ¿Me lo repetís? 🙏"); }
+}
+$("#form").addEventListener("submit", enviar);
+document.querySelectorAll(".sug").forEach((b) => b.onclick = () => { $("#texto").value = b.textContent; enviar(); });
+
+// ---------- Depósito ----------
+function pintarPedido(p, nuevo) {
+  const d = document.createElement("div");
+  d.className = "ped" + (nuevo ? " nuevo" : "");
+  d.id = "ped" + p.id;
+  const est = { preparar: "📦 preparar", listo: "✅ listo para entregar", entregado: "🚚 entregado" }[p.estado] || p.estado;
+  const sig = { preparar: "listo", listo: "entregado" }[p.estado];
+  d.innerHTML = `<b>#${p.id}</b> ${p.producto}<span>${p.cliente || ""} · ${p.canal} · ${p.forma_pago} · ${pesos(p.total)}</span><em>${est}</em>` +
+    (sig && sesion ? `<button onclick="marcar(${p.id},'${sig}')">${sig === "listo" ? "Marcar listo" : "Marcar entregado"}</button>` : "");
+  const viejo = document.getElementById("ped" + p.id);
+  if (viejo) { viejo.replaceWith(d); return; }
+  $("#deposito").prepend(d);
+  while ($("#deposito").children.length > 8) $("#deposito").lastChild.remove();
+}
+
+// ---------- Núcleo (tablero) ----------
+function pintarTablero() {
+  const prom = n.ms.length ? (n.ms.reduce((a, b) => a + b, 0) / n.ms.length / 1000).toFixed(1) + " s" : "—";
+  $("#k-visitas").textContent = n.visita; $("#k-msj").textContent = n.mensaje; $("#k-resp").textContent = prom;
+  $("#k-deriv").textContent = n.derivacion; $("#k-ventas").textContent = n.venta; $("#k-total").textContent = pesos(n.total);
+}
+function feed(ev) {
+  const t = { campana: "🚀 Campaña lanzada", visita: "👀 Visita desde la publicidad", mensaje: `💬 ${ev.cliente || "Cliente"}: "${ev.detalle?.texto || ""}"`,
+    respuesta: `⚡ Ariana respondió en ${((ev.detalle?.ms || 0) / 1000).toFixed(1)} s`, derivacion: `🙋 Aviso al vendedor: ${ev.detalle?.motivo || ""}`,
+    venta: `💸 Venta: ${ev.detalle?.producto} ${pesos(ev.detalle?.total || 0)}${ev.detalle?.quedan === 0 ? " · ¡ÚLTIMA UNIDAD!" : ""}`,
+    alerta: `🚨 ${ev.detalle?.producto}: ${ev.detalle?.texto}`, reposicion: `🔄 Reposición automática: ${ev.detalle?.producto} (+${ev.detalle?.stock})`,
+    estado: `📦 Pedido #${ev.detalle?.pedido} ${ev.detalle?.producto}: ${ev.detalle?.estado}` }[ev.tipo];
+  if (!t || ev.tipo === "visita" && Math.random() > 0.15) return;
+  const d = document.createElement("div"); d.className = "fe " + ev.tipo;
+  d.textContent = new Date(ev.creado).toLocaleTimeString("es-AR") + "  " + t;
+  $("#feed").prepend(d); while ($("#feed").children.length > 14) $("#feed").lastChild.remove();
+}
+function contar(ev) {
+  if (n[ev.tipo] !== undefined) n[ev.tipo]++;
+  if (ev.tipo === "respuesta" && ev.detalle?.ms) n.ms.push(ev.detalle.ms);
+  if (ev.tipo === "venta") n.total += Number(ev.detalle?.total || 0);
+}
+
+// ---------- Diversión ----------
+function toast(t) { const d = $("#toast"); d.textContent = t; d.classList.add("on"); setTimeout(() => d.classList.remove("on"), 3500); }
+function confeti() {
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement("i"); c.className = "conf";
+    c.style.left = Math.random() * 100 + "vw"; c.style.background = ["#3ecf8e", "#c46be3", "#ffd166", "#fff"][i % 4];
+    c.style.animationDelay = Math.random() * 0.4 + "s"; document.body.appendChild(c); setTimeout(() => c.remove(), 2500);
+  }
+}
+$("#lanzar").onclick = async () => {
+  $("#lanzar").disabled = true; $("#lanzar").textContent = "🔥 Campaña en el aire…";
+  const r = await fetch(ELIZA.url + "/functions/v1/campana", { method: "POST", headers: { Authorization: "Bearer " + ELIZA.anon, apikey: ELIZA.anon } });
+  const d = await r.json().catch(() => ({}));
+  if (d.motivo) toast(d.motivo);
+  setTimeout(() => { $("#lanzar").disabled = false; $("#lanzar").textContent = "🚀 Lanzar campaña (USD 5.000 ficticios)"; }, 45000);
+};
+$("#qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=" + encodeURIComponent(location.href.split("#")[0] + "#chatbox");
+
+// ---------- Carga inicial + tiempo real ----------
+(async () => {
+  const [{ data: ps }, { data: evs }, { data: peds }, { data: msgs }] = await Promise.all([
+    sb.from("eliza_productos").select("id,nombre,categoria,precio_lista,stock,foto"),
+    sb.from("eliza_eventos").select("*").order("id", { ascending: false }).limit(1000),
+    sb.from("eliza_pedidos").select("*").order("id", { ascending: false }).limit(8),
+    sb.from("eliza_mensajes").select("rol,texto,meta").eq("conversacion", conv).order("id"),
+  ]);
+  (ps || []).forEach((p) => productos.set(p.id, p)); pintarTienda();
+  (evs || []).slice().reverse().forEach((e) => { contar(e); });
+  (evs || []).slice(0, 14).reverse().forEach(feed); pintarTablero();
+  (peds || []).slice().reverse().forEach((p) => pintarPedido(p, false));
+  (msgs || []).forEach((m) => burbuja(m.rol, m.texto, m.meta?.ms ? (m.meta.ms / 1000).toFixed(1) + " s" : ""));
+  if (!(msgs || []).length) burbuja("ariana", T("hola"));
+
+  sb.channel("eliza")
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "eliza_productos" }, ({ new: p }) => {
+      const viejo = productos.get(p.id); productos.set(p.id, { ...viejo, ...p }); pintarTienda();
+      const el = $("#p" + p.id); el && el.classList.add("flash");
+      if (p.stock === 0) toast(`😱 ¡Se agotó ${p.nombre}! Ariana ya lo sabe.`);
+    })
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "eliza_eventos" }, ({ new: e }) => {
+      contar(e); feed(e); pintarTablero(); if (e.tipo === "venta") confeti(); if (e.tipo === "campana") toast("🚀 ¡Arrancó la campaña! Llegan clientes…");
+    })
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "eliza_pedidos" }, ({ new: p }) => pintarPedido(p, true))
+    .on("postgres_changes", { event: "UPDATE", schema: "public", table: "eliza_pedidos" }, ({ new: p }) => pintarPedido(p, false))
+    .subscribe((s) => { $("#vivo").textContent = s === "SUBSCRIBED" ? "● EN VIVO" : "○ conectando"; });
+  sb.from("eliza_eventos").insert({ tipo: "visita", canal: "web", detalle: { origen: document.referrer ? "link" : "directo" } }).then(() => {});
+})();
+
+// ---------- Equipo: Supabase Auth + Ariana que cruza todo el núcleo ----------
+async function marcar(id, estado) {
+  const { error } = await sb.from("eliza_pedidos").update({ estado }).eq("id", id);
+  if (error) toast("No se pudo: " + error.message);
+}
+window.marcar = marcar;
+function burbujaEq(rol, texto) {
+  const d = document.createElement("div"); d.className = "msg " + rol;
+  d.innerHTML = texto.replace(/[<>]/g, "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+  $("#eq-chat").appendChild(d); $("#eq-chat").scrollTop = 1e9; return d;
+}
+async function entrarEquipo(s) {
+  sesion = s; $("#eq-fuera").hidden = !!s; $("#eq-dentro").hidden = !s;
+  if (s && !$("#eq-chat").children.length) burbujaEq("ariana", T("eq_hola"));
+  const { data: peds } = await sb.from("eliza_pedidos").select("*").order("id", { ascending: false }).limit(8);
+  $("#deposito").innerHTML = ""; (peds || []).slice().reverse().forEach((p) => pintarPedido(p, false));
+}
+$("#eq-entrar").onclick = async () => {
+  const { data, error } = await sb.auth.signInAnonymously();
+  if (error) return toast("No se pudo entrar: " + error.message);
+  toast("🔐 " + T("eq_ok")); entrarEquipo(data.session);
+};
+async function preguntarJefa(e) {
+  e && e.preventDefault();
+  const t = $("#eq-texto").value.trim(); if (!t) return; $("#eq-texto").value = "";
+  burbujaEq("cliente", t); const esc = burbujaEq("ariana", "…");
+  const { data: { session } } = await sb.auth.getSession();
+  const r = await fetch(ELIZA.url + "/functions/v1/jefa", { method: "POST",
+    headers: { Authorization: "Bearer " + session.access_token, apikey: ELIZA.anon, "Content-Type": "application/json" },
+    body: JSON.stringify({ pregunta: t, idioma: LANG }) });
+  const d = await r.json().catch(() => ({})); esc.remove(); burbujaEq("ariana", d.respuesta || "No pude leer el núcleo ahora.");
+}
+$("#eq-form").addEventListener("submit", preguntarJefa);
+document.querySelectorAll(".sug2").forEach((b) => b.onclick = () => { $("#eq-texto").value = b.textContent; preguntarJefa(); });
+sb.auth.getSession().then(({ data }) => data.session && entrarEquipo(data.session));
+
+// ---------- Idiomas: español, English, português ----------
+const TXT = {
+  es: { kick: "Una empresa. Un núcleo. Una IA.", h1: "Toda tu empresa, <i>en una sola IA.</i>",
+    lead: "Ariana atiende, vende, ordena el depósito y te cuenta cómo va el negocio. Probala en Eliza, una tienda de demo.",
+    lanzar: "Lanzar campaña", online: "asistente de Eliza · en línea", s1: "algo para escuchar música corriendo", s2: "un regalo para mi viejo",
+    t_tienda: "Tienda", t_nucleo: "El negocio, ahora", t_dep: "Depósito", k1: "mensajes", k2: "en responder", k3: "ventas", k4: "vendido",
+    proof_k: "Ariana ya trabaja en un comercio real de Rosario", n1: "para responder (antes, horas)", n2: "mensajes por mes", n3: "en pedidos cargados solos", n4: "meses funcionando",
+    eq_t: "Para el dueño y el equipo", eq_p: "Ariana cruza todo el negocio y responde con números de este instante.", eq_b: "Entrar como equipo",
+    j1: "¿Cómo venimos hoy?", j2: "¿Qué tengo que reponer?", qr_t: "Probalo en tu celular", foot: "Eliza es una tienda de demo: no se cobra nada.",
+    ph: "Escribile a Ariana…", ph2: "Preguntale por el negocio…", hola: "¡Hola! Soy Ariana, de Eliza 👋 Contame qué estás buscando y te ayudo a elegir.",
+    eq_hola: "Hola 👋 Tengo todo el negocio en vivo. Preguntame lo que quieras.", eq_ok: "Entraste como equipo" },
+  en: { kick: "One company. One core. One AI.", h1: "Your whole company, <i>in one AI.</i>",
+    lead: "Ariana answers customers, sells, runs the warehouse and tells you how the business is doing. Try her at Eliza, a demo store.",
+    lanzar: "Launch campaign", online: "Eliza's assistant · online", s1: "something to listen to music while running", s2: "a gift for my dad",
+    t_tienda: "Store", t_nucleo: "The business, right now", t_dep: "Warehouse", k1: "messages", k2: "to reply", k3: "sales", k4: "sold",
+    proof_k: "Ariana already works at a real store in Rosario, Argentina", n1: "to reply (it used to take hours)", n2: "messages a month", n3: "in orders entered on their own (ARS)", n4: "months in production",
+    eq_t: "For the owner and the team", eq_p: "Ariana reads the whole business and answers with live numbers.", eq_b: "Sign in as team",
+    j1: "How are we doing today?", j2: "What should I restock?", qr_t: "Try it on your phone", foot: "Eliza is a demo store: nothing is charged.",
+    ph: "Text Ariana…", ph2: "Ask about the business…", hola: "Hi! I'm Ariana from Eliza 👋 Tell me what you're looking for and I'll help you choose.",
+    eq_hola: "Hi 👋 I have the whole business live. Ask me anything.", eq_ok: "Signed in as team" },
+  pt: { kick: "Uma empresa. Um núcleo. Uma IA.", h1: "Toda a sua empresa, <i>em uma só IA.</i>",
+    lead: "A Ariana atende, vende, organiza o estoque e conta como vai o negócio. Experimente na Eliza, uma loja de demonstração.",
+    lanzar: "Lançar campanha", online: "assistente da Eliza · online", s1: "algo para ouvir música correndo", s2: "um presente para o meu pai",
+    t_tienda: "Loja", t_nucleo: "O negócio, agora", t_dep: "Estoque", k1: "mensagens", k2: "para responder", k3: "vendas", k4: "vendido",
+    proof_k: "A Ariana já trabalha em uma loja real de Rosario, Argentina", n1: "para responder (antes, horas)", n2: "mensagens por mês", n3: "em pedidos lançados sozinhos (ARS)", n4: "meses em produção",
+    eq_t: "Para o dono e a equipe", eq_p: "A Ariana cruza todo o negócio e responde com números em tempo real.", eq_b: "Entrar como equipe",
+    j1: "Como estamos hoje?", j2: "O que preciso repor?", qr_t: "Teste no seu celular", foot: "Eliza é uma loja de demonstração: nada é cobrado.",
+    ph: "Escreva para a Ariana…", ph2: "Pergunte sobre o negócio…", hola: "Oi! Sou a Ariana, da Eliza 👋 Me conta o que você procura e eu te ajudo a escolher.",
+    eq_hola: "Oi 👋 Tenho todo o negócio ao vivo. Pergunte o que quiser.", eq_ok: "Você entrou como equipe" },
+};
+let LANG = "es";
+try { const g = localStorage.getItem("eliza_lang"); const n = (navigator.language || "es").slice(0, 2); LANG = g || (TXT[n] ? n : "en"); } catch {}
+function T(k) { return (TXT[LANG] && TXT[LANG][k]) || TXT.es[k]; }
+function aplicarIdioma() {
+  document.querySelectorAll("[data-k]").forEach((el) => { if (k(el) === "h1") el.innerHTML = T("h1"); else el.textContent = T(k(el)); });
+  $("#texto").placeholder = T("ph"); $("#eq-texto").placeholder = T("ph2");
+  $("#idioma").value = LANG; document.documentElement.lang = LANG;
+  const pri = $("#chat .msg.ariana"); if (pri && $("#chat").children.length === 1) pri.textContent = T("hola");
+}
+function k(el) { return el.dataset.k; }
+$("#idioma").onchange = (e) => { LANG = e.target.value; try { localStorage.setItem("eliza_lang", LANG); } catch {} aplicarIdioma(); };
+aplicarIdioma();

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eliza · Toda tu empresa en una sola IA</title>
+<meta name="description" content="Ariana, una IA que atiende clientes, vende, ordena el depósito y le cuenta al dueño cómo va el negocio, todo conectado en tiempo real con Supabase. Ya funciona en un comercio real: responde en 16 s y carga pedidos sola.">
+<meta property="og:title" content="Eliza · Toda tu empresa en una sola IA">
+<meta property="og:description" content="Ariana atiende, vende, ordena el depósito y le cuenta al dueño cómo va el negocio. Probala en vivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=3">
+</head>
+<body>
+<header class="wrap top">
+  <div class="logo">Eliza</div>
+  <div class="right"><span id="vivo">conectando</span><select id="idioma" class="lang" aria-label="Idioma"><option value="es">ES</option><option value="en">EN</option><option value="pt">PT</option></select></div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker" data-k="kick">ELIZA (1966) fingía entender. Ariana no.</p>
+    <h1 data-k="h1">Toda tu empresa, <i>en una sola IA.</i></h1>
+    <p class="lead" data-k="lead">Escribile a Ariana, comprá algo, o lanzá una campaña. Mirá cómo todo se mueve solo.</p>
+    <button class="btn" id="lanzar" data-k="lanzar">Lanzar campaña</button>
+  </section>
+
+  <section class="stage">
+    <div class="phone" id="chatbox">
+      <div class="phone-top"><span class="av">A</span><div><b>Ariana</b><small data-k="online">asistente de Eliza · en línea</small></div></div>
+      <div id="chat"></div>
+      <div class="sugs"><button class="sug" data-k="s1">algo para escuchar música corriendo</button><button class="sug" data-k="s2">un regalo para mi viejo</button></div>
+      <form id="form"><input id="texto" autocomplete="off"><button aria-label="Enviar">↑</button></form>
+    </div>
+
+    <div class="col">
+      <div class="label" data-k="t_tienda">Tienda</div>
+      <div id="tienda"></div>
+    </div>
+
+    <div class="col">
+      <div class="label" data-k="t_nucleo">El negocio, ahora</div>
+      <div class="kpis">
+        <div><span id="k-msj">0</span><em data-k="k1">mensajes</em></div>
+        <div><span id="k-resp">—</span><em data-k="k2">en responder</em></div>
+        <div><span id="k-ventas">0</span><em data-k="k3">ventas</em></div>
+        <div><span id="k-total">$0</span><em data-k="k4">vendido</em></div>
+      </div>
+      <div id="feed"></div>
+      <div class="label" data-k="t_dep">Depósito</div>
+      <div id="deposito"></div>
+      <span id="k-visitas" hidden></span><span id="k-deriv" hidden></span>
+    </div>
+  </section>
+
+  <section class="proof">
+    <p class="kicker" data-k="proof_k">Ariana ya trabaja en un comercio real de Rosario</p>
+    <div class="nums">
+      <div><b>16 s</b><span data-k="n1">para responder (antes, horas)</span></div>
+      <div><b>6.223</b><span data-k="n2">mensajes por mes</span></div>
+      <div><b>$44 M</b><span data-k="n3">en pedidos cargados solos</span></div>
+      <div><b>20</b><span data-k="n4">meses funcionando</span></div>
+    </div>
+  </section>
+
+  <section class="duo">
+    <div class="card" id="equipo">
+      <div class="label" data-k="eq_t">Para el equipo</div>
+      <div id="eq-fuera">
+        <p data-k="eq_p">Ariana cruza todo el negocio y responde con números de este instante.</p>
+        <button class="btn ghost" id="eq-entrar" data-k="eq_b">Entrar como equipo</button>
+      </div>
+      <div id="eq-dentro" hidden>
+        <div id="eq-chat"></div>
+        <div class="sugs"><button class="sug2" data-k="j1">¿Cómo venimos hoy?</button><button class="sug2" data-k="j2">¿Qué tengo que reponer?</button></div>
+        <form id="eq-form"><input id="eq-texto" autocomplete="off"><button aria-label="Enviar">↑</button></form>
+      </div>
+    </div>
+    <div class="card qrp">
+      <div class="label" data-k="qr_t">Probalo en tu celular</div>
+      <img id="qr" alt="QR" width="180" height="180">
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span data-k="foot">Eliza es una tienda de demo: no se cobra nada.</span>
+  <span>Andrómeda · Supabase: Postgres · Realtime · Edge Functions · Vector · Auth · Storage · Cron</span>
+</footer>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js?v=3"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
