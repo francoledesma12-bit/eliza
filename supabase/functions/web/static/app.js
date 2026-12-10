@@ -180,7 +180,7 @@ sb.auth.getSession().then(({ data }) => data.session && entrarEquipo(data.sessio
 
 // ---------- Idiomas: español, English, português ----------
 const TXT = {
-  es: { kick: "Una empresa. Un núcleo. Una IA.", h1: "Toda tu empresa, <i>en una sola IA.</i>",
+  es: { kick: "🎄 Especial Navidad · Una empresa. Un núcleo. Una IA.", h1: "Toda tu empresa, <i>en una sola IA.</i>",
     lead: "Ariana atiende, vende, ordena el depósito y te cuenta cómo va el negocio. Probala en Eliza, una tienda de demo.",
     lanzar: "Lanzar campaña", online: "asistente de Eliza · en línea", s1: "algo para escuchar música corriendo", s2: "un regalo para mi viejo",
     t_tienda: "Tienda", t_nucleo: "El negocio, ahora", t_dep: "Depósito", k1: "mensajes", k2: "en responder", k3: "ventas", k4: "vendido",
@@ -189,7 +189,7 @@ const TXT = {
     j1: "¿Cómo venimos hoy?", j2: "¿Qué tengo que reponer?", qr_t: "Probalo en tu celular", foot: "Eliza es una tienda de demo: no se cobra nada.",
     ph: "Escribile a Ariana…", ph2: "Preguntale por el negocio…", hola: "¡Hola! Soy Ariana, de Eliza 👋 Contame qué estás buscando y te ayudo a elegir.",
     eq_hola: "Hola 👋 Tengo todo el negocio en vivo. Preguntame lo que quieras.", eq_ok: "Entraste como equipo" },
-  en: { kick: "One company. One core. One AI.", h1: "Your whole company, <i>in one AI.</i>",
+  en: { kick: "🎄 Holiday special · One company. One core. One AI.", h1: "Your whole company, <i>in one AI.</i>",
     lead: "Ariana answers customers, sells, runs the warehouse and tells you how the business is doing. Try her at Eliza, a demo store.",
     lanzar: "Launch campaign", online: "Eliza's assistant · online", s1: "something to listen to music while running", s2: "a gift for my dad",
     t_tienda: "Store", t_nucleo: "The business, right now", t_dep: "Warehouse", k1: "messages", k2: "to reply", k3: "sales", k4: "sold",
@@ -198,7 +198,7 @@ const TXT = {
     j1: "How are we doing today?", j2: "What should I restock?", qr_t: "Try it on your phone", foot: "Eliza is a demo store: nothing is charged.",
     ph: "Text Ariana…", ph2: "Ask about the business…", hola: "Hi! I'm Ariana from Eliza 👋 Tell me what you're looking for and I'll help you choose.",
     eq_hola: "Hi 👋 I have the whole business live. Ask me anything.", eq_ok: "Signed in as team" },
-  pt: { kick: "Uma empresa. Um núcleo. Uma IA.", h1: "Toda a sua empresa, <i>em uma só IA.</i>",
+  pt: { kick: "🎄 Especial de Natal · Uma empresa. Um núcleo. Uma IA.", h1: "Toda a sua empresa, <i>em uma só IA.</i>",
     lead: "A Ariana atende, vende, organiza o estoque e conta como vai o negócio. Experimente na Eliza, uma loja de demonstração.",
     lanzar: "Lançar campanha", online: "assistente da Eliza · online", s1: "algo para ouvir música correndo", s2: "um presente para o meu pai",
     t_tienda: "Loja", t_nucleo: "O negócio, agora", t_dep: "Estoque", k1: "mensagens", k2: "para responder", k3: "vendas", k4: "vendido",
