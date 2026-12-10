@@ -77,3 +77,10 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
 .conf{position:fixed;top:-12px;width:8px;height:12px;z-index:8;animation:cae 2.2s ease-in forwards;border-radius:2px}
 @keyframes cae{to{transform:translateY(105vh) rotate(720deg)}}
 @media(max-width:1000px){.stage{grid-template-columns:1fr}.phone{position:static}.nums{grid-template-columns:1fr 1fr;gap:24px}.duo{grid-template-columns:1fr}}
+#mirando{color:var(--acc);font-weight:600}
+.emos{position:fixed;left:18px;bottom:18px;display:flex;gap:6px;z-index:9}
+.emo{background:var(--card);border:1px solid var(--line);border-radius:50%;width:44px;height:44px;font-size:20px;box-shadow:0 6px 18px -8px rgba(40,30,20,.4);transition:transform .15s}
+.emo:hover{transform:scale(1.2)}
+.emo-cae{position:fixed;top:-40px;z-index:8;pointer-events:none;animation:emocae 2.8s ease-in forwards}
+@keyframes emocae{to{transform:translateY(110vh) rotate(40deg)}}
+.pimg{width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:8px;background:#eee}
