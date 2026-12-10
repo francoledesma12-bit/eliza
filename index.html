@@ -9,7 +9,7 @@
 <meta property="og:description" content="Ariana atiende, vende, ordena el depósito y le cuenta al dueño cómo va el negocio. Probala en vivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=17">
+<link rel="stylesheet" href="estilo.css?v=20">
 </head>
 <body>
 <header class="wrap top">
@@ -34,12 +34,12 @@
     </div>
 
     <div class="col">
-      <div class="label" data-k="t_tienda">Tienda</div>
+      <div class="label"><span data-k="t_tienda">Tienda</span><span class="quien" data-k="q_cliente">👤 lo que ve el cliente</span></div>
       <div id="tienda"></div>
     </div>
 
     <div class="col">
-      <div class="label" data-k="t_nucleo">El negocio, ahora</div>
+      <div class="label"><span data-k="t_nucleo">El negocio, ahora</span><span class="quien" data-k="q_dueno">🔒 solo lo ve el dueño · abierto para la demo</span></div>
       <div class="kpis">
         <div><span id="k-msj">0</span><em data-k="k1">mensajes</em></div>
         <div><span id="k-resp">—</span><em data-k="k2">en responder</em></div>
@@ -47,7 +47,7 @@
         <div><span id="k-total">$0</span><em data-k="k4">vendido</em></div>
       </div>
       <div id="feed"></div>
-      <div class="label" data-k="t_dep">Depósito</div>
+      <div class="label"><span data-k="t_dep">Depósito</span><span class="quien" data-k="q_dep">🏭 lo ve el equipo del depósito</span></div>
       <div id="deposito"></div>
       <span id="k-visitas" hidden></span><span id="k-deriv" hidden></span>
     </div>
@@ -91,6 +91,6 @@
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js?v=10"></script>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
