@@ -109,3 +109,4 @@ video.pimg{background:#111}
 .tarea{background:#fff6ec;border:1px solid #f0ddc8;border-left:3px solid var(--acc);border-radius:12px;padding:9px 12px;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .tarea.ok{border-left-color:var(--ok);background:#eef7f1}
 .tarea button{background:var(--ok);color:#fff;border:0;border-radius:14px;padding:5px 12px;font-size:12px;white-space:nowrap}
+.proto{font-size:13px;color:var(--ok);font-weight:600;max-width:560px;margin:14px auto 22px;background:#eef7f1;border:1px solid #d7eade;border-radius:20px;padding:8px 16px}

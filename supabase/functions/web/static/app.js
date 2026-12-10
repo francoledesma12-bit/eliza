@@ -188,7 +188,7 @@ const TXT = {
     eq_t: "Para el dueño y el equipo", eq_p: "Ariana cruza todo el negocio y responde con números de este instante.", eq_b: "Entrar como equipo",
     j1: "¿Cómo venimos hoy?", j2: "¿Qué tengo que reponer?", qr_t: "Probalo en tu celular", foot: "Eliza es una tienda de demo: no se cobra nada.",
     ph: "Escribile a Ariana…", ph2: "Preguntale por el negocio…", hola: "¡Hola! Soy Ariana, de Eliza 👋 Contame qué estás buscando y te ayudo a elegir.",
-    eq_hola: "Hola 👋 Tengo todo el negocio en vivo. Preguntame lo que quieras.", eq_ok: "Entraste como equipo", quiero: "¡Lo quiero! 🎁", nostock: "Sin stock", q_cliente: "👤 así la ve tu cliente", t_tareas: "Pendientes que piden humano", q_tareas: "🙋 Ariana solicita, una persona aprueba", q_dueno: "🔒 esto solo lo ves vos (abierto para la demo)", q_dep: "🏭 tu equipo marca los pedidos acá" },
+    eq_hola: "Hola 👋 Tengo todo el negocio en vivo. Preguntame lo que quieras.", eq_ok: "Entraste como equipo", quiero: "¡Lo quiero! 🎁", nostock: "Sin stock", q_cliente: "👤 así la ve tu cliente", proto: "🧪 Eliza es un prototipo de demostración · el mismo circuito ya trabaja hace 20 meses en una empresa real de Rosario", t_tareas: "Pendientes que piden humano", q_tareas: "🙋 Ariana solicita, una persona aprueba", q_dueno: "🔒 esto solo lo ves vos (abierto para la demo)", q_dep: "🏭 tu equipo marca los pedidos acá" },
   en: { kick: "🎄 Holiday special · One company. One core. One AI.", h1: "Your whole company, <i>in one AI.</i>",
     lead: "Unanswered chats, hand-typed prices, stock that never adds up? Ariana replies instantly, never makes up a price, runs the warehouse and reports back to you. This store is her live demo.",
     lanzar: "Launch campaign", online: "Eliza's assistant · online", s1: "something to listen to music while running", s2: "a gift for my dad",
@@ -197,7 +197,7 @@ const TXT = {
     eq_t: "For the owner and the team", eq_p: "Ariana reads the whole business and answers with live numbers.", eq_b: "Sign in as team",
     j1: "How are we doing today?", j2: "What should I restock?", qr_t: "Try it on your phone", foot: "Eliza is a demo store: nothing is charged.",
     ph: "Text Ariana…", ph2: "Ask about the business…", hola: "Hi! I'm Ariana from Eliza 👋 Tell me what you're looking for and I'll help you choose.",
-    eq_hola: "Hi 👋 I have the whole business live. Ask me anything.", eq_ok: "Signed in as team", quiero: "I want it! 🎁", nostock: "Out of stock", q_cliente: "👤 how your customer sees it", t_tareas: "Waiting on a human", q_tareas: "🙋 Ariana requests, a person approves", q_dueno: "🔒 only you see this (opened for the demo)", q_dep: "🏭 your team updates orders here" },
+    eq_hola: "Hi 👋 I have the whole business live. Ask me anything.", eq_ok: "Signed in as team", quiero: "I want it! 🎁", nostock: "Out of stock", q_cliente: "👤 how your customer sees it", proto: "🧪 Eliza is a demo prototype · the same circuit has been running for 20 months at a real company in Rosario, Argentina", t_tareas: "Waiting on a human", q_tareas: "🙋 Ariana requests, a person approves", q_dueno: "🔒 only you see this (opened for the demo)", q_dep: "🏭 your team updates orders here" },
   pt: { kick: "🎄 Especial de Natal · Uma empresa. Um núcleo. Uma IA.", h1: "Toda a sua empresa, <i>em uma só IA.</i>",
     lead: "Clientes sem resposta, preços errados, estoque que não fecha? A Ariana atende na hora, nunca inventa preço, cuida do estoque e presta contas. Esta loja é a demo dela ao vivo.",
     lanzar: "Lançar campanha", online: "assistente da Eliza · online", s1: "algo para ouvir música correndo", s2: "um presente para o meu pai",
@@ -206,7 +206,7 @@ const TXT = {
     eq_t: "Para o dono e a equipe", eq_p: "A Ariana cruza todo o negócio e responde com números em tempo real.", eq_b: "Entrar como equipe",
     j1: "Como estamos hoje?", j2: "O que preciso repor?", qr_t: "Teste no seu celular", foot: "Eliza é uma loja de demonstração: nada é cobrado.",
     ph: "Escreva para a Ariana…", ph2: "Pergunte sobre o negócio…", hola: "Oi! Sou a Ariana, da Eliza 👋 Me conta o que você procura e eu te ajudo a escolher.",
-    eq_hola: "Oi 👋 Tenho todo o negócio ao vivo. Pergunte o que quiser.", eq_ok: "Você entrou como equipe", quiero: "Eu quero! 🎁", nostock: "Sem estoque", q_cliente: "👤 como seu cliente vê", t_tareas: "Esperando um humano", q_tareas: "🙋 A Ariana solicita, uma pessoa aprova", q_dueno: "🔒 só você vê isto (aberto para a demo)", q_dep: "🏭 sua equipe marca os pedidos aqui" },
+    eq_hola: "Oi 👋 Tenho todo o negócio ao vivo. Pergunte o que quiser.", eq_ok: "Você entrou como equipe", quiero: "Eu quero! 🎁", nostock: "Sem estoque", q_cliente: "👤 como seu cliente vê", proto: "🧪 Eliza é um protótipo de demonstração · o mesmo circuito já roda há 20 meses em uma empresa real de Rosario", t_tareas: "Esperando um humano", q_tareas: "🙋 A Ariana solicita, uma pessoa aprova", q_dueno: "🔒 só você vê isto (aberto para a demo)", q_dep: "🏭 sua equipe marca os pedidos aqui" },
 };
 let LANG = "es";
 try { const g = localStorage.getItem("eliza_lang"); const n = (navigator.language || "es").slice(0, 2); LANG = g || (TXT[n] ? n : "en"); } catch {}
