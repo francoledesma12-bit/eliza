@@ -9,7 +9,7 @@
 <meta property="og:description" content="Ariana atiende, vende, ordena el depósito y le cuenta al dueño cómo va el negocio. Probala en vivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=22">
+<link rel="stylesheet" href="estilo.css?v=23">
 </head>
 <body>
 <header class="wrap top">
@@ -70,7 +70,7 @@
         <p data-k="eq_p">Ariana cruza todo el negocio y responde con números de este instante.</p>
         <button class="btn ghost" id="eq-entrar" data-k="eq_b">Entrar como equipo</button>
       </div>
-      <div id="eq-dentro" hidden>
+      <div id="eq-dentro" hidden><div class="label"><span data-k="t_tareas">Pendientes que piden humano</span><span class="quien" data-k="q_tareas">🙋 Ariana solicita, una persona aprueba</span></div><div id="tareas"></div>
         <div id="eq-chat"></div>
         <div class="sugs"><button class="sug2" data-k="j1">¿Cómo venimos hoy?</button><button class="sug2" data-k="j2">¿Qué tengo que reponer?</button></div>
         <form id="eq-form"><input id="eq-texto" autocomplete="off"><button aria-label="Enviar">↑</button></form>
@@ -91,6 +91,6 @@
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js?v=10"></script>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>

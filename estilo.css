@@ -105,3 +105,7 @@ video.pimg{background:#111}
 .estela-txt span{opacity:0;transition:opacity .9s;text-shadow:0 1px 0 #fff,0 0 14px rgba(255,255,255,.95)}
 .estela-txt span.on{opacity:.85}
 .estela-txt.chau{opacity:0}
+#tareas{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.tarea{background:#fff6ec;border:1px solid #f0ddc8;border-left:3px solid var(--acc);border-radius:12px;padding:9px 12px;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tarea.ok{border-left-color:var(--ok);background:#eef7f1}
+.tarea button{background:var(--ok);color:#fff;border:0;border-radius:14px;padding:5px 12px;font-size:12px;white-space:nowrap}
