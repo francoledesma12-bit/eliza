@@ -83,3 +83,4 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;paddin
 .emo:hover{transform:scale(1.2)}
 .emo-cae{position:fixed;top:-40px;z-index:8;pointer-events:none;animation:emocae 2.8s ease-in forwards}
 @keyframes emocae{to{transform:translateY(110vh) rotate(40deg)}}
+.pimg{width:100%;height:120px;object-fit:cover;border-radius:12px;margin-bottom:8px;background:#eee}

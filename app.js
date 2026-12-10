@@ -15,7 +15,7 @@ function pintarTienda() {
   $("#tienda").innerHTML = [...productos.values()].sort((a, b) => a.id - b.id).map((p) => {
     const pr = precios(p.precio_lista), sin = p.stock <= 0, ultima = p.stock === 1;
     return `<div class="prod ${sin ? "agotado" : ""}" id="p${p.id}">
-      <div class="emo">${p.foto || "📦"}</div>
+      ${p.foto_url ? `<img class="pimg" src="${p.foto_url}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display=''"><div class="emo" style="display:none">${p.foto||"📦"}</div>` : `<div class="emo">${p.foto||"📦"}</div>`}
       <div class="pn">${p.nombre}</div>
       <div class="pc">12 x ${pesos(pr.cuota)}</div>
       <div class="ps">contado ${pesos(pr.contado)}</div>
@@ -240,7 +240,7 @@ function llueve(e) {
 }
 sala.on("broadcast", { event: "emoji" }, ({ payload }) => llueve(payload.e));
 sala.subscribe((st) => { if (st === "SUBSCRIBED") sala.track({ en: Date.now() }); });
-document.querySelectorAll(".emo").forEach((b) => b.onclick = () => sala.send({ type: "broadcast", event: "emoji", payload: { e: b.textContent } }));
+document.querySelectorAll(".emos .emo").forEach((b) => b.onclick = () => sala.send({ type: "broadcast", event: "emoji", payload: { e: b.textContent } }));
 
 // El rescate llega solo al chat del cliente, en vivo
 sb.channel("rescates").on("postgres_changes", { event: "INSERT", schema: "public", table: "eliza_mensajes", filter: "conversacion=eq." + conv },
