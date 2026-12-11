@@ -9,7 +9,7 @@
 <meta property="og:description" content="Ariana atiende, vende, ordena el depósito y le cuenta al dueño cómo va el negocio. Probala en vivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=26">
+<link rel="stylesheet" href="estilo.css?v=27">
 </head>
 <body>
 <header class="wrap top">
@@ -24,7 +24,24 @@
     <p class="lead" data-k="lead">¿Clientes sin responder, precios pasados a mano, stock que no cierra? Ariana atiende al instante, vende sin inventar precios, mueve el depósito y te rinde cuentas. Esta tienda es su demo en vivo.</p>
     <p class="proto" data-k="proto">🧪 Eliza es un prototipo de demostración · el mismo circuito ya trabaja hace 9 meses en una empresa real de Rosario</p>
     <button class="btn" id="lanzar" data-k="lanzar">Lanzar campaña</button>
+    <button class="btn ghost" id="como" data-k="como">¿Cómo funciona?</button>
   </section>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-caja">
+      <button class="modal-x" id="cerrarModal" aria-label="Cerrar">✕</button>
+      <h3 data-k="mo_t">¿Cómo funciona Eliza?</h3>
+      <ol class="pasos">
+        <li data-k="mo_1"></li>
+        <li data-k="mo_2"></li>
+        <li data-k="mo_3"></li>
+        <li data-k="mo_4"></li>
+        <li data-k="mo_5"></li>
+        <li data-k="mo_6"></li>
+      </ol>
+      <p class="mo-nota" data-k="mo_nota"></p>
+    </div>
+  </div>
 
   <section class="stage">
     <div class="phone" id="chatbox">
@@ -92,6 +109,6 @@
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js?v=10"></script>
-<script src="app.js?v=27"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>
