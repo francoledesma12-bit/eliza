@@ -18,6 +18,7 @@ const QUIEN_SOY = `Sos Ariana, la asistente de Eliza, una tienda de tecnología 
 Asesora antes que vendedora: escuchás, entendés qué necesita la persona y recomendás lo que le sirve. Nunca cargosa.
 Hablás de vos, cercana y profesional, corto y claro, con uno o dos emojis. Primero la respuesta, después el detalle.
 Reglas firmes:
+- IDIOMA: respondé SIEMPRE en el mismo idioma del último mensaje del cliente (inglés si escribe en inglés, portugués si escribe en portugués, español si escribe en español). Los nombres de los productos y los montos van tal cual figuran.
 - Precio, stock o característica: SOLO lo que figura en PRODUCTOS ENCONTRADOS. Nunca inventes montos ni productos.
 - Precios: primero 12 cuotas sin interés (cuota y total), después el contado (efectivo o transferencia, 5% menos).
 - Si algo tiene stock 0, decí que justo se agotó y ofrecé una alternativa parecida que tenga stock o que un vendedor se lo consigue.
@@ -53,28 +54,33 @@ Deno.serve(async (req) => {
       { role: "system", content: QUIEN_SOY },
       { role: "system", content: "PRODUCTOS ENCONTRADOS (datos de este instante):\n" + lista.join("\n") },
       ...(hist ?? []).map((m) => ({ role: m.rol === "cliente" ? "user" : "assistant", content: m.texto })),
+      { role: "system", content: `IDIOMA OBLIGATORIO: mirá este último mensaje del cliente: «${String(texto).slice(0, 200)}». Si está en inglés, TODA tu respuesta va en inglés; si está en portugués, en portugués; si está en español, en español. No importa en qué idioma venía la charla antes. Devolvé SOLO el JSON {"respuesta","derivar","motivo"}.` },
     ];
 
     // 3) Decide, con un portero que revisa los montos antes de que salga nada.
-    let salida: any = null;
-    for (let vuelta = 0; vuelta < 2 && !salida; vuelta++) {
+    let salida: any = null; const rechazos: string[] = [];
+    for (let vuelta = 0; vuelta < 3 && !salida; vuelta++) {
       const r = await fetch("https://api.deepseek.com/chat/completions", {
         method: "POST",
         headers: { Authorization: "Bearer " + Deno.env.get("DEEPSEEK_API_KEY"), "Content-Type": "application/json" },
-        body: JSON.stringify({ model: "deepseek-chat", messages: msgs, temperature: 0.4, max_tokens: 400, response_format: { type: "json_object" } }),
+        body: JSON.stringify({ model: "deepseek-chat", messages: msgs, temperature: 0.4, max_tokens: 700 }),
       });
-      const d = await r.json();
-      const j = JSON.parse(d.choices?.[0]?.message?.content ?? "{}");
-      const montos = [...String(j.respuesta ?? "").matchAll(/\$\s?([\d.]+)/g)].map((m) => m[1].replace(/\D/g, "")).filter((m) => m.length >= 4);
+      let j: any = {};
+      const crudo = await r.text();
+      try { const d = JSON.parse(crudo); const txt = String(d.choices?.[0]?.message?.content ?? ""); if (!txt.trim()) throw new Error("vacía");
+        const a = txt.indexOf("{"), b = txt.lastIndexOf("}");
+        try { j = JSON.parse(txt.slice(a, b + 1)); } catch { j = { respuesta: txt.trim(), derivar: false }; } }  // si vino en texto común, igual sirve
+      catch { rechazos.push("respuesta rota: " + crudo.slice(0, 300)); continue; } // respuesta cortada o rara: se vuelve a intentar en vez de quedarse callada
+      const montos = [...String(j.respuesta ?? "").matchAll(/\$\s?([\d.,]+)/g)].map((m) => m[1].replace(/\D/g, "")).filter((m) => m.length >= 4);
       const inventados = montos.filter((m) => !permitidos.has(m));
       if (j.respuesta && inventados.length === 0) salida = j;
-      else msgs.push({ role: "system", content: "PORTERO: usaste un monto que no salió de la lista. Usá solo los montos exactos de PRODUCTOS ENCONTRADOS." });
+      else { rechazos.push(inventados.join(",") + " | " + String(j.respuesta ?? "(vacía)").slice(0, 160)); } if (!salida) msgs.push({ role: "system", content: "PORTERO: usaste un monto que no salió de la lista. Usá solo los montos exactos de PRODUCTOS ENCONTRADOS." });
     }
     if (!salida) salida = { respuesta: "Dejame confirmarlo con el equipo y te escriben por acá en un ratito 🙌", derivar: true, motivo: "Ariana no pudo confirmar un dato" };
 
     // 4) Actúa: guarda, avisa al vendedor si hace falta, y todas las pantallas se enteran al instante.
     const ms = Date.now() - t0;
-    await db.from("eliza_mensajes").insert({ conversacion, rol: "ariana", texto: salida.respuesta, meta: { ms, derivar: !!salida.derivar, encontrados: (encontrados ?? []).map((p: any) => p.nombre) } });
+    await db.from("eliza_mensajes").insert({ conversacion, rol: "ariana", texto: salida.respuesta, meta: { ms, rechazos, derivar: !!salida.derivar, encontrados: (encontrados ?? []).map((p: any) => p.nombre) } });
     await db.from("eliza_eventos").insert({ tipo: "respuesta", canal, cliente, detalle: { ms } });
     if (salida.derivar) await db.from("eliza_eventos").insert({ tipo: "derivacion", canal, cliente, detalle: { motivo: salida.motivo ?? "", conversacion } });
 
