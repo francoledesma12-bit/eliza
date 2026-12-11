@@ -125,3 +125,10 @@ video.pimg{background:#111}
 .pasos{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .pasos li{background:var(--bg);border-radius:14px;padding:12px 15px;font-size:15px;line-height:1.55}
 .mo-nota{margin:16px 0 0;font-size:13px;color:var(--ok);background:#e8f3ed;border-radius:12px;padding:10px 14px;line-height:1.5}
+
+/* Contacto para negocios (agregado post-final) */
+.contacto{text-align:center;margin:70px auto 10px;padding:46px 24px;background:var(--card);border-radius:28px;max-width:760px}
+.contacto h2{font-family:"Instrument Serif",serif;font-size:clamp(30px,5vw,44px);font-weight:400;margin:0 0 10px}
+.contacto p{color:#6b625a;max-width:520px;margin:0 auto 24px;line-height:1.55}
+.btn.wa{display:inline-block;text-decoration:none;background:#1f8f55}
+.btn.wa::before{content:"💬 "}
