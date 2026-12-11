@@ -132,3 +132,11 @@ video.pimg{background:#111}
 .contacto p{color:#6b625a;max-width:520px;margin:0 auto 24px;line-height:1.55}
 .btn.wa{display:inline-block;text-decoration:none;background:#1f8f55}
 .btn.wa::before{content:"💬 "}
+
+/* Lo que Ariana hace sola + lo que espera OK (agregado post-final) */
+.vivo-t span:first-child{color:var(--ink);font-weight:600}
+#feed .fe.nuevo{animation:destello 2.2s ease-out}
+@keyframes destello{0%{background:#fde3d6;transform:translateX(-6px)}30%{transform:none}100%{background:transparent}}
+#tareas-pub{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.tarea.pub{font-size:13px}
+.pide-mas{font-size:12px;color:#8a8077;padding-left:4px}

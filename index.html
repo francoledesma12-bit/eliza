@@ -9,7 +9,7 @@
 <meta property="og:description" content="Ariana atiende, vende, ordena el depósito y le cuenta al dueño cómo va el negocio. Probala en vivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=28">
+<link rel="stylesheet" href="estilo.css?v=29">
 </head>
 <body>
 <header class="wrap top">
@@ -64,7 +64,10 @@
         <div><span id="k-ventas">0</span><em data-k="k3">ventas</em></div>
         <div><span id="k-total">$0</span><em data-k="k4">vendido</em></div>
       </div>
+      <div class="label vivo-t"><span data-k="t_feed">🤖 Lo que Ariana está haciendo ahora, sola</span><span class="quien" data-k="q_feed">cada renglón es una acción real, con su hora</span></div>
       <div id="feed"></div>
+      <div class="label"><span data-k="t_pide">🙋 Lo que espera tu OK</span><span class="quien" data-k="q_pide">Ariana pide permiso: lo decide una persona</span></div>
+      <div id="tareas-pub"></div>
       <div class="label"><span data-k="t_dep">Tu depósito</span><span class="quien" data-k="q_dep">🏭 tu equipo marca los pedidos acá</span></div>
       <div id="deposito"></div>
       <div class="label" style="margin-top:16px"><span data-k="t_cli">Tus clientes</span><span class="quien" data-k="q_cli">🦈 tiburones compran mucho · 🐟 pescaditos recién empiezan</span></div><div id="clientes"></div><span id="k-visitas" hidden></span><span id="k-deriv" hidden></span>
@@ -115,6 +118,6 @@
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js?v=10"></script>
-<script src="app.js?v=30"></script>
+<script src="app.js?v=31"></script>
 </body>
 </html>
