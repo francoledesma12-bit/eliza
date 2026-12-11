@@ -337,3 +337,14 @@ $("#como").onclick = () => { $("#modal").hidden = false; };
 $("#cerrarModal").onclick = () => { $("#modal").hidden = true; };
 $("#modal").onclick = (e) => { if (e.target === $("#modal")) $("#modal").hidden = true; };
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#modal").hidden = true; });
+
+// Contador de visitas (agregado post-final, fuera de competencia). No guarda datos personales.
+(async () => {
+  try {
+    if (sessionStorage.getItem("eliza_visto")) return;
+    sessionStorage.setItem("eliza_visto", "1");
+    const nuevo = !localStorage.getItem("eliza_visitante");
+    localStorage.setItem("eliza_visitante", "1");
+    await sb.from("eliza_visitas").insert({ nuevo, idioma: LANG });
+  } catch {}
+})();
